@@ -27,7 +27,7 @@ html[dir=ltr] .topbar-in .icons:last-child{justify-self:end}
 .icons{display:flex;gap:6px;align-items:center}
 .iconbtn{width:40px;height:40px;border:1px solid var(--line);background:#fff;border-radius:12px;font-size:18px;line-height:1;cursor:pointer;color:var(--ink);display:flex;align-items:center;justify-content:center}
 .iconbtn:active{background:#eef4f1}
-.brandcenter{text-align:center;line-height:1.05}
+.brandcenter{text-align:center;line-height:1.05;display:block;text-decoration:none;color:inherit}
 .wm{display:block;font-family:Cairo,system-ui,Tahoma,Arial,sans-serif;font-weight:900;font-size:28px;letter-spacing:.4px;color:#0b4e3c}
 .wmsub{display:block;font-family:Cairo,system-ui,Tahoma,Arial,sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.3px;color:#5b8a7b;margin-top:2px}
 html[dir=ltr] .wmsub{display:none}
@@ -158,7 +158,7 @@ body.detail #cv,body.detail #jobs,body.detail #services,body.detail footer{displ
 </div>
 </div>
 </div>
-<div class="brandcenter"><span class="wm" id="brandName">Forsa</span><span class="wmsub" id="brandSub">فرصة</span></div>
+<a class="brandcenter" id="brandLink" href="#" aria-label="Forsa"><span class="wm" id="brandName">Forsa</span><span class="wmsub" id="brandSub">فرصة</span></a>
 <div class="icons" style="visibility:hidden"><button class="iconbtn">☰</button><button class="iconbtn">🌐</button></div>
 </div>
 </div>
@@ -166,6 +166,7 @@ body.detail #cv,body.detail #jobs,body.detail #services,body.detail footer{displ
 <div class="menu" id="menu">
 <div class="menupanel" role="dialog" aria-label="menu">
 <button class="menuclose" id="menuClose" aria-label="close">✕</button>
+<a href="#" data-i18n="nav_home">الرئيسية</a>
 <a href="#cv" data-i18n="nav_cv">السيرة الذاتية</a>
 <a href="#jobs" data-i18n="nav_jobs">وظايف</a>
 <a href="#services" data-i18n="nav_services">الخدمات</a>
@@ -605,7 +606,7 @@ window.JOBS = [
   var T = {
     ar: {
       brand:"فرصة", title:"فرصة — سيرة ذاتية ATS، وظايف محدثة كل يوم، وخدمات",
-      nav_cv:"السيرة الذاتية", nav_jobs:"وظايف", nav_services:"الخدمات",
+      nav_home:"الرئيسية", nav_cv:"السيرة الذاتية", nav_jobs:"وظايف", nav_services:"الخدمات",
       cv_h1:"سيرة ذاتية تتقرا صح — متوافقة مع ATS، ومعاها كوفر ليتير",
       cv_lead:"خدمة تجهيز سيرة ذاتية احترافية: بتتبني وتتنسّق بشكل تقدر أنظمة التتبع (ATS) تقراه، ومعاها كوفر ليتير مكتوب للوظيفة نفسها. الشغل بيتعمل بإيد واحدة، والتسليم PDF و Word.",
       cta_cv:"تواصل معايا واتساب", cta_services:"تواصل معايا واتساب",
@@ -666,7 +667,7 @@ window.JOBS = [
     },
     en: {
       brand:"Forsa", title:"Forsa — ATS CV, jobs, and services",
-      nav_cv:"CV", nav_jobs:"Jobs", nav_services:"Services",
+      nav_home:"Home", nav_cv:"CV", nav_jobs:"Jobs", nav_services:"Services",
       cv_h1:"A CV that gets read — ATS-friendly, with a cover letter",
       cv_lead:"A professional CV service: built and formatted so applicant tracking systems (ATS) can read it, with a cover letter written for the job itself. One person does the work, delivered as PDF and Word.",
       cta_cv:"Message me on WhatsApp", cta_services:"Message me on WhatsApp",
@@ -902,6 +903,14 @@ window.JOBS = [
       applyLang();
     });
   });
+  function goHome(e){
+    if(e) e.preventDefault();
+    if(location.hash){ history.replaceState(null,'',location.pathname+location.search); }
+    document.body.classList.remove('detail'); detailEl.hidden=true;
+    window.scrollTo({top:0,left:0,behavior:'instant'});
+  }
+  var bl=document.getElementById('brandLink'); if(bl) bl.addEventListener('click', goHome);
+  [].forEach.call(menu.querySelectorAll('a'), function(a){ if(a.getAttribute('href')==='#'){ a.addEventListener('click', goHome); } });
   document.addEventListener('click', function(e){ if(!langMenu.hidden && !langMenu.contains(e.target)){ langMenu.hidden = true; langBtn.setAttribute('aria-expanded','false'); } });
   applyLang();
   route();
