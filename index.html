@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if("scrollRestoration" in history){history.scrollRestoration="manual";}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="2026-12-10-v18">
+<meta name="build" content="2026-12-10-v19">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <title>فرصة — سيرة ذاتية ATS، وظايف، وخدمات</title>
 <meta name="description" content="فرصة: تجهيز سيرة ذاتية متوافقة مع ATS وكوفر ليتير، وظايف مقسمة بالبلد، وخدمات تفريغ صوتي وتدقيق عربي وإدخال بيانات.">
@@ -193,6 +193,14 @@ body.pg-cv #jobs{display:none}
 #jobs{display:none}
 body.pg-jobs #jobs{display:block}
 body.pg-jobs #services{display:none}
+
+/* --- v19: home = hero + jobs --- */
+#jobs{display:block}
+#services{display:none}
+body.pg-srv #services{display:block}
+body.pg-srv #jobs{display:none}
+body.pg-cv #jobs{display:none}
+body.pg-cv #cv{display:block}
 </style>
 </head>
 <body>
@@ -959,7 +967,7 @@ window.JOBS = [
     document.body.classList.toggle('pg-cv', h0==='#cv');
     document.body.classList.toggle('pg-srv', h0==='#services');
     document.body.classList.toggle('pg-jobs', h0==='#jobs');
-    if(hp) hp.hidden = (h0.indexOf('#/')===0 || h0==='#cv' || h0==='#services' || h0==='#jobs');
+    if(hp) hp.hidden = (h0.indexOf('#/')===0 || h0==='#cv' || h0==='#services');
     var m=location.hash.match(/^#\/job\/(.+)$/);
     var fb=document.getElementById('feedback');
     if(m){
