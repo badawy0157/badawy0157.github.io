@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if("scrollRestoration" in history){history.scrollRestoration="manual";}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="2026-12-10-v3">
+<meta name="build" content="2026-12-10-v4">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <title>فرصة — سيرة ذاتية ATS، وظايف، وخدمات</title>
 <meta name="description" content="فرصة: تجهيز سيرة ذاتية متوافقة مع ATS وكوفر ليتير، وظايف مقسمة بالبلد، وخدمات تفريغ صوتي وتدقيق عربي وإدخال بيانات.">
@@ -140,7 +140,11 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
 .more:hover{background:#E9EFF7}
 .btn.ghost{background:#fff;border:1px solid var(--accent);color:var(--accent);font:inherit;font-weight:600;padding:10px 18px;border-radius:10px;cursor:pointer}
 .empty p{margin:0 0 12px}
-body.detail #cv,body.detail #jobs,body.detail #services,body.detail footer{display:none}
+body.detail section:not(#detail){display:none}
+body.detail footer{display:none}
+body.fb section:not(#feedback){display:none}
+body.fb footer{display:none}
+#feedback[hidden]{display:none}
 #detail{padding:18px 14px 10px}
 .back{display:inline-block;margin-bottom:10px;font-size:15px;text-decoration:none;font-weight:600}
 .dl{display:flex;flex-direction:column;gap:6px;margin:14px 0}
@@ -179,7 +183,7 @@ body.detail #cv,body.detail #jobs,body.detail #services,body.detail footer{displ
 <a href="#cv" data-i18n="nav_cv">السيرة الذاتية</a>
 <a href="#jobs" data-i18n="nav_jobs">وظايف</a>
 <a href="#services" data-i18n="nav_services">الخدمات</a>
-<a href="#feedback" data-i18n="nav_feedback">فيدباك</a>
+<a href="#/feedback" data-i18n="nav_feedback">فيدباك</a>
 </div>
 </div>
 
@@ -299,7 +303,7 @@ body.detail #cv,body.detail #jobs,body.detail #services,body.detail footer{displ
 </div>
 </section>
 
-<section id="feedback">
+<section id="feedback" hidden>
 <h2 style="margin-top:6px" data-i18n="fb_h">فيدباك</h2>
 <p class="lead" data-i18n="fb_p">حابين نعرف لو عندك ملاحظة أو شكوى أو تعليق على الويب سايت، أو لو عندك وجهة نظر أو فكرة شايف إنها ممكن تحسّن الموقع — يا ريت تكتبها لنا.</p>
 <form id="fbForm" class="fbform" novalidate>
@@ -801,7 +805,8 @@ window.JOBS = [
       var has = JOBS.some(function(j){ return j.country===k && (state.region==='all' || j.region===state.region); });
       if(has) avail.push(k);
     });
-    if(avail.length>1){ avail.forEach(function(k){ cs.push({v:k,l:t('countries')[k]}); }); }
+    var showAll = (state.region==='egypt');
+    if(!showAll){ avail.forEach(function(k){ cs.push({v:k,l:t('countries')[k]}); }); }
     var ks=[{v:'all',l:t('all')}];
     Object.keys(t('cats')).forEach(function(k){ ks.push({v:k,l:t('cats')[k]}); });
     function make(el, items, key, onPick){
@@ -900,8 +905,21 @@ window.JOBS = [
   }
   function route(){
     var m=location.hash.match(/^#\/job\/(.+)$/);
-    if(m){ showDetail(decodeURIComponent(m[1])); }
-    else { document.body.classList.remove('detail'); detailEl.hidden=true; }
+    var fb=document.getElementById('feedback');
+    if(m){
+      document.body.classList.remove('fb');
+      if(fb) fb.hidden=true;
+      showDetail(decodeURIComponent(m[1]));
+      return;
+    }
+    document.body.classList.remove('detail'); detailEl.hidden=true;
+    if(location.hash==='#/feedback'){
+      document.body.classList.add('fb');
+      if(fb){ fb.hidden=false; window.scrollTo({top:0,left:0,behavior:'instant'}); }
+      return;
+    }
+    document.body.classList.remove('fb');
+    if(fb) fb.hidden=true;
   }
   qEl.addEventListener('input', function(){ state.q=qEl.value.trim(); state.shown=PAGE; render(); });
   moreEl.addEventListener('click', function(){ state.shown += PAGE; render(); });
@@ -968,7 +986,7 @@ window.JOBS = [
   route();
   function toTop(){
     var h=location.hash||'';
-    if(h==='' || h.indexOf('#/job/')===0){
+    if(h==='' || h.indexOf('#/job/')===0 || h==='#/feedback'){
       try{ window.scrollTo({top:0,left:0,behavior:'instant'}); }catch(e){ window.scrollTo(0,0); }
     }
   }
