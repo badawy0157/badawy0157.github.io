@@ -82,44 +82,44 @@ input[type=search]{width:100%;padding:12px 14px;border:1px solid var(--line);bor
 footer{margin-top:34px;padding:20px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:15px;text-align:center}
 a{color:var(--accent)}
 @media(max-width:430px){.wm{font-size:27px}.topbar-in{padding:10px 10px}}
-/* ---- brand palette ---- */
-:root{--ink:#1E2420;--muted:#5B6560;--line:#EDE6DC;--accent:#0E5C46;--accent-d:#0A4735;--amber:#E3A72F;--amber-ink:#6E4E0F;--card:#FFFFFF;--bg:#FAF6F0}
+/* ---- brand palette: royal blue ---- */
+:root{--ink:#1B2230;--muted:#5C6472;--line:#E8E5DE;--accent:#1B4D8C;--accent-d:#153C6E;--card:#FFFFFF;--bg:#F7F7F5}
 body{background:var(--bg);color:var(--ink)}
 a{color:var(--accent)}
-.topbar{background:rgba(255,255,255,.95);border-bottom:2px solid var(--amber);box-shadow:0 1px 10px rgba(30,36,32,.05)}
+.topbar{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);box-shadow:0 1px 10px rgba(27,34,48,.05)}
 .iconbtn{background:var(--card);border:1px solid var(--line);color:var(--ink)}
-.iconbtn:active{background:#F1EFE7}
+.iconbtn:active{background:#F0F1F3}
 .wm{color:var(--accent)}
 .wmsub{color:var(--muted)}
-.brandcenter::after{content:"";display:block;width:30px;height:2px;background:var(--amber);border-radius:2px;margin:6px auto 0}
-.langmenu{background:var(--card);border:1px solid var(--line);box-shadow:0 12px 28px rgba(30,36,32,.14)}
-.langmenu button:hover{background:#F4F1EA}
-.langmenu button[aria-current=true]{background:#EAF2EE;color:var(--accent)}
+.brandcenter::after{content:"";display:block;width:30px;height:2px;background:#7FA3D4;border-radius:2px;margin:6px auto 0}
+.langmenu{background:var(--card);border:1px solid var(--line);box-shadow:0 12px 28px rgba(27,34,48,.14)}
+.langmenu button:hover{background:#F2F4F7}
+.langmenu button[aria-current=true]{background:#E9EFF7;color:var(--accent)}
 .menupanel{background:var(--card)}
-.menupanel a:hover,.menupanel a:active{background:#F4F1EA;color:var(--accent)}
+.menupanel a:hover,.menupanel a:active{background:#F2F4F7;color:var(--accent)}
 section{margin-top:24px;padding:18px 14px 10px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
-#cv{border-inline-start:4px solid var(--amber)}
-#jobs{background:linear-gradient(180deg,rgba(14,92,70,.06),rgba(250,246,240,0));border-color:#E2E8E2}
-#services{background:#FFFCF6}
+#cv{border-inline-start:4px solid var(--accent)}
+#jobs{background:linear-gradient(180deg,rgba(27,77,140,.05),rgba(247,247,245,0));border-color:#E2E5EA}
+#services{background:#FBFBF9}
 section h2{position:relative;padding-bottom:8px;border-bottom:1px solid var(--line)}
-section h2::after{content:"";position:absolute;bottom:-1px;inset-inline-start:0;width:46px;height:3px;border-radius:3px;background:var(--amber)}
-#jobs h2::after{background:var(--accent)}
-.card{background:#FFFDF9;border:1px solid var(--line);box-shadow:0 1px 2px rgba(30,36,32,.04)}
-.svc,.job,.controls,.empty,.ad-slot{background:var(--card);border:1px solid var(--line);box-shadow:0 1px 3px rgba(30,36,32,.05)}
+section h2::after{content:"";position:absolute;bottom:-1px;inset-inline-start:0;width:46px;height:3px;border-radius:3px;background:var(--accent)}
+.card{background:#FCFCFB;border:1px solid var(--line);box-shadow:0 1px 2px rgba(27,34,48,.04)}
+.svc,.job,.controls,.empty,.ad-slot{background:var(--card);border:1px solid var(--line);box-shadow:0 1px 3px rgba(27,34,48,.05)}
 .price b{color:var(--accent)}
 .btn,.apply{background:var(--accent);color:#fff}
 .btn:hover,.apply:hover,.btn:active,.apply:active{background:var(--accent-d)}
-input[type=search]{background:#FFFDFA;border:1px solid var(--line);color:var(--ink)}
-input[type=search]:focus{outline:2px solid rgba(14,92,70,.25);border-color:var(--accent)}
-.chip{background:var(--card);border:1px solid #E4DACA;color:var(--ink)}
+.btn.wa{background:#075E54}
+.btn.wa:hover,.btn.wa:active{background:#054840}
+input[type=search]{background:#FCFCFB;border:1px solid var(--line);color:var(--ink)}
+input[type=search]:focus{outline:2px solid rgba(27,77,140,.25);border-color:var(--accent)}
+.chip{background:var(--card);border:1px solid #E4DFD6;color:var(--ink)}
 .chip:hover{border-color:var(--accent)}
 .chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
 .chip[aria-pressed=true]:hover{background:var(--accent-d)}
-.tag{background:#F3F0EA;color:#4E5652}
-.tag-c{background:#EAF2EE;color:#12503E}
-.tag-k{background:#FBF0D9;color:var(--amber-ink)}
-.steps li::before{background:#FBF0D9;color:var(--amber-ink)}
-.ad-slot{border-color:#E3D9C8;color:#7C7669;background:#FFFDF9}
+.tag{background:#F3F1EC;color:#4E5652}
+.tag-c,.tag-k{background:#EFEAE3;color:#3A3A36}
+.steps li::before{background:#E9EFF7;color:#163F73}
+.ad-slot{border-color:#E3DFD6;color:#7C7669;background:#FCFCFB}
 footer{border-top:1px solid var(--line);color:var(--muted)}
 </style>
 </head>
@@ -156,7 +156,7 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
 <h1 data-i18n="cv_h1">سيرة ذاتية تتقرا صح — متوافقة مع ATS، ومعاها كوفر ليتير</h1>
 <p class="lead" data-i18n="cv_lead">خدمة تجهيز سيرة ذاتية لوظايف الخليج: بتتبني وتتنسّق بشكل ينفع أنظمة التتبع (ATS) تقراه، ومعاها كوفر ليتير مكتوب للوظيفة نفسها. الشغل بيتعمل بإيد واحدة، والتسليم PDF و Word.</p>
 <div class="cta">
-<a class="btn" href="https://wa.me/201061900323" data-i18n="cta_cv">تواصل معايا واتساب</a>
+<a class="btn wa" href="https://wa.me/201061900323" data-i18n="cta_cv">تواصل معايا واتساب</a>
 </div>
 </header>
 
@@ -258,7 +258,7 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
 </ul>
 
 <div class="cta">
-<a class="btn" href="https://wa.me/201061900323" data-i18n="cta_services">تواصل معايا واتساب</a>
+<a class="btn wa" href="https://wa.me/201061900323" data-i18n="cta_services">تواصل معايا واتساب</a>
 </div>
 </section>
 
