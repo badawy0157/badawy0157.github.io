@@ -24,9 +24,10 @@ html[dir=ltr] .topbar-in .icons:last-child{justify-self:end}
 .icons{display:flex;gap:6px;align-items:center}
 .iconbtn{width:40px;height:40px;border:1px solid var(--line);background:#fff;border-radius:12px;font-size:18px;line-height:1;cursor:pointer;color:var(--ink);display:flex;align-items:center;justify-content:center}
 .iconbtn:active{background:#eef4f1}
-.brandcenter{font-family:Cairo,system-ui,Tahoma,Arial,sans-serif;font-weight:900;font-size:27px;line-height:1.2;color:#0b4e3c;letter-spacing:0;text-align:center;position:relative;padding-bottom:2px}
-.brandcenter::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:-2px;width:26px;height:3px;border-radius:2px;background:var(--accent);opacity:.85}
-html[dir=ltr] .brandcenter{letter-spacing:.5px;font-size:26px}
+.brandcenter{text-align:center;line-height:1.05}
+.wm{display:block;font-family:Cairo,system-ui,Tahoma,Arial,sans-serif;font-weight:900;font-size:28px;letter-spacing:.4px;color:#0b4e3c}
+.wmsub{display:block;font-family:Cairo,system-ui,Tahoma,Arial,sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.3px;color:#5b8a7b;margin-top:2px}
+html[dir=ltr] .wmsub{display:none}
 .menu{position:fixed;inset:0;background:rgba(21,33,28,.35);z-index:50;display:none}
 .menu.open{display:block}
 .menupanel{position:absolute;top:0;right:0;width:min(78vw,300px);height:100%;background:#fff;padding:18px 16px;box-shadow:-8px 0 24px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:6px}
@@ -72,7 +73,7 @@ input[type=search]{width:100%;padding:12px 14px;border:1px solid var(--line);bor
 .ad-slot{border:1px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:#9aa7a1;font-size:14px;margin:22px 0;background:#fff}
 footer{margin-top:34px;padding:20px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:15px;text-align:center}
 a{color:var(--accent)}
-@media(max-width:430px){.brandcenter{font-size:26px}.topbar-in{padding:10px 10px}}
+@media(max-width:430px){.wm{font-size:27px}.topbar-in{padding:10px 10px}}
 </style>
 </head>
 <body>
@@ -82,7 +83,7 @@ a{color:var(--accent)}
 <button class="iconbtn" id="menuBtn" aria-label="القائمة" aria-expanded="false">☰</button>
 <button class="iconbtn" id="langBtn" aria-label="Switch language">🌐</button>
 </div>
-<div class="brandcenter" id="brandName">فرصة</div>
+<div class="brandcenter"><span class="wm" id="brandName">Forsa</span><span class="wmsub" id="brandSub">فرصة</span></div>
 <div class="icons" style="visibility:hidden"><button class="iconbtn">☰</button><button class="iconbtn">🌐</button></div>
 </div>
 </div>
@@ -381,7 +382,7 @@ a{color:var(--accent)}
     document.title = t('title');
     [].forEach.call(document.querySelectorAll('[data-i18n]'), function(el){ el.textContent = t(el.getAttribute('data-i18n')); });
     [].forEach.call(document.querySelectorAll('[data-i18n-ph]'), function(el){ el.placeholder = t(el.getAttribute('data-i18n-ph')); });
-    document.getElementById('brandName').textContent = t('brand');
+    document.getElementById('brandName').textContent = 'Forsa';
     document.getElementById('langBtn').textContent = (lang==='en') ? 'ع' : '🌐';
     updEl.textContent = JOBS.length ? t('updated').replace('{d}', t('dateLabel')).replace('{n}', JOBS.length) : '';
     renderChips(); render();
