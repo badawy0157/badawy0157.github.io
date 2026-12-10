@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if("scrollRestoration" in history){history.scrollRestoration="manual";}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="2026-12-10-v51">
+<meta name="build" content="2026-12-10-v52">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <title>فرصة — سيرة ذاتية ATS، وظايف، وخدمات</title>
 <meta name="description" content="فرصة: تجهيز سيرة ذاتية متوافقة مع ATS وكوفر ليتير، وظايف مقسمة بالبلد، وخدمات تفريغ صوتي وتدقيق عربي وإدخال بيانات.">
@@ -148,6 +148,10 @@ body.fb section:not(#feedback){display:none}
 body.fb footer{display:none}
 #feedback[hidden]{display:none}
 #detail{padding:18px 14px 10px}
+#detail .post-body{text-align:start;unicode-bidi:plaintext;white-space:pre-line;margin:0 0 14px}
+#detail .post-body[dir=ltr]{text-align:left}
+#detail .post-body[dir=rtl]{text-align:right}
+#detail .post-meta{direction:ltr;text-align:left;unicode-bidi:plaintext}
 .back{display:inline-block;margin-bottom:10px;font-size:15px;text-decoration:none;font-weight:600}
 .dl{display:flex;flex-direction:column;gap:6px;margin:14px 0}
 .dlrow{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px;font-size:15px}
@@ -701,6 +705,15 @@ window.JOBS = [];
     listEl.appendChild(frag);
     moreEl.hidden = rows.length <= state.shown;
   }
+  function dirOf(s){
+    var ar=(String(s).match(/[\u0600-\u06FF]/g)||[]).length;
+    var la=(String(s).match(/[A-Za-z]/g)||[]).length;
+    return (ar>la) ? 'rtl' : 'ltr';
+  }
+  function postBlock(txt){
+    var d=dirOf(txt);
+    return '<div class="post-body" dir="'+d+'">'+esc(txt)+'</div>';
+  }
   function findJob(id){
     for(var i=0;i<JOBS.length;i++){ if(String(JOBS[i].id)===String(id)) return JOBS[i]; }
     return null;
@@ -720,15 +733,15 @@ window.JOBS = [];
       '<a class="back" href="#jobs">‹ '+esc(t('back'))+'</a>'
       +'<h2 style="margin-top:0">'+esc(titleOf(j))+'</h2>'
 
-      +'<p class="meta">'+esc(j.c)+'</p>'
+      +'<p class="meta post-meta">'+esc(j.c)+'</p>'
       +'<div class="tags">'
       +'<span class="tag tag-c">'+esc(countryOf(j))+'</span>'
       +'<span class="tag tag-k">'+esc(catOf(j))+'</span>'
       +langBadge(j)
       +'</div>'
       +'<div class="dl">'+rows.join('')+'</div>'
-      +(j.desc ? '<h3>'+esc(t('job_desc_h'))+'</h3><p style="white-space:pre-line">'+esc(j.desc)+'</p>' : '')
-      +(j.req ? '<h3>'+esc(t('job_req_h'))+'</h3><p>'+esc(j.req)+'</p>' : '')
+      +(j.desc ? '<h3>'+esc(t('job_desc_h'))+'</h3>'+postBlock(j.desc) : '')
+      +(j.req ? '<h3>'+esc(t('job_req_h'))+'</h3>'+postBlock(j.req) : '')
       +'<div class="cta"><a class="btn" href="'+esc(j.u)+'" target="_blank" rel="noopener nofollow">'+esc(t('apply_job'))+'</a></div>'
       +'<p class="muted">'+esc(t('source_note'))+'</p>';
     forceTop();
