@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if("scrollRestoration" in history){history.scrollRestoration="manual";}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="2026-12-10-v28">
+<meta name="build" content="2026-12-10-v29">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <title>فرصة — سيرة ذاتية ATS، وظايف، وخدمات</title>
 <meta name="description" content="فرصة: تجهيز سيرة ذاتية متوافقة مع ATS وكوفر ليتير، وظايف مقسمة بالبلد، وخدمات تفريغ صوتي وتدقيق عربي وإدخال بيانات.">
@@ -88,8 +88,8 @@ a{color:var(--accent)}
 :root{--ink:#1B2230;--muted:#5C6472;--line:#E8E5DE;--accent:#1B4D8C;--accent-d:#153C6E;--card:#FFFFFF;--bg:#F7F7F5}
 body{background:var(--bg);color:var(--ink)}
 a{color:var(--accent)}
-html{scroll-padding-top:78px}
-.topbar{position:sticky;top:0;z-index:40;background:#FFFFFF;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(27,34,48,.08);backdrop-filter:none}
+html{scroll-padding-top:90px}
+.topbar{position:sticky;top:0;z-index:50;background:#FFFFFF;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(27,34,48,.08);backdrop-filter:none}
 .iconbtn{background:var(--card);border:1px solid var(--line);color:var(--ink)}
 .iconbtn:active{background:#F0F1F3}
 .wm{color:var(--accent)}
@@ -222,6 +222,11 @@ img,svg{max-width:100%}
 .wrap,.wrap>*{max-width:100%;box-sizing:border-box}
 .chips>*,.job,.job *{min-width:0}
 .job h3,.job .meta,#detail h2,.dlrow b{overflow-wrap:anywhere;word-break:break-word}
+
+/* --- v29 header spacing --- */
+.wrap{padding-top:6px}
+.topbar{background:#FFFFFF}
+section{scroll-margin-top:90px}
 </style>
 </head>
 <body>
@@ -945,7 +950,7 @@ window.JOBS = [
   function countryOf(j){ return EN_C[j.country] || j.country; }
   function catOf(j){ return EN_K[j.cat] || j.cat; }
   function langLabel(code){
-    var map={it_b1:'إيطالي B1', it_b2:'إيطالي B2', en:'إنجليزي', ar:'عربي', fr:'فرنسي', de:'ألماني', es:'إسباني'};
+    var map={it_b1:'Italian B1', it_b2:'Italian B2', en:'English', ar:'Arabic', fr:'French', de:'German', es:'Spanish'};
     var en={it_b1:'Italian B1', it_b2:'Italian B2', en:'English', ar:'Arabic', fr:'French', de:'German', es:'Spanish'};
     var d = (lang==='en'?en:map);
     return d[code] || code;
