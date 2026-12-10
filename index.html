@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if("scrollRestoration" in history){history.scrollRestoration="manual";}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="2026-12-10-v30">
+<meta name="build" content="2026-12-10-v31">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <title>فرصة — سيرة ذاتية ATS، وظايف، وخدمات</title>
 <meta name="description" content="فرصة: تجهيز سيرة ذاتية متوافقة مع ATS وكوفر ليتير، وظايف مقسمة بالبلد، وخدمات تفريغ صوتي وتدقيق عربي وإدخال بيانات.">
@@ -541,10 +541,13 @@ window.JOBS = [];
   var JOBS = window.JOBS || [];
   var lang = localStorage.getItem('forsa_lang') === 'en' ? 'en' : 'ar';
   var EU=['IT','ES','DE','FR','NL','PT','GR','BE','AT','IE','PL','SE','DK','FI','CZ','RO','HU'];
-  JOBS.forEach(function(j,i){
-    if(!j.region){ j.region = (j.country==='EG') ? 'egypt' : (EU.indexOf(j.country)>-1 ? 'europe' : 'gulf'); }
-    if(!j.id){ var mm=String(j.u||'').match(/([^\/]+)\/?$/); j.id=(mm?mm[1]:'job')+'-'+i; }
-  });
+  function normJobs(){
+    JOBS.forEach(function(j,i){
+      if(!j.region){ j.region = (j.country==='EG') ? 'egypt' : (EU.indexOf(j.country)>-1 ? 'europe' : 'gulf'); }
+      if(!j.id){ var mm=String(j.u||'').match(/([^\/]+)\/?$/); j.id=(mm?mm[1]:'job')+'-'+i; }
+    });
+  }
+  normJobs();
   var state = {region:'all', country:'all', cat:'all', q:'', shown:20};
   var PAGE = 20;
   var listEl=document.getElementById('list'), countEl=document.getElementById('count'), qEl=document.getElementById('q'), updEl=document.getElementById('updated'), moreEl=document.getElementById('more'), detailEl=document.getElementById('detail'), regionsEl=document.getElementById('regions');
