@@ -2,7 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>if("scrollRestoration" in history){history.scrollRestoration="manual";}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="build" content="2026-12-10-v3">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <title>فرصة — سيرة ذاتية ATS، وظايف، وخدمات</title>
 <meta name="description" content="فرصة: تجهيز سيرة ذاتية متوافقة مع ATS وكوفر ليتير، وظايف مقسمة بالبلد، وخدمات تفريغ صوتي وتدقيق عربي وإدخال بيانات.">
@@ -903,8 +905,16 @@ window.JOBS = [
   document.addEventListener('click', function(e){ if(!langMenu.hidden && !langMenu.contains(e.target)){ langMenu.hidden = true; langBtn.setAttribute('aria-expanded','false'); } });
   applyLang();
   route();
-  if(!location.hash){ window.scrollTo(0,0); }
-  window.addEventListener('load', function(){ if(!location.hash){ window.scrollTo(0,0); } });
+  function toTop(){
+    var h=location.hash||'';
+    if(h==='' || h.indexOf('#/job/')===0){
+      try{ window.scrollTo({top:0,left:0,behavior:'instant'}); }catch(e){ window.scrollTo(0,0); }
+    }
+  }
+  document.addEventListener('DOMContentLoaded', toTop);
+  window.addEventListener('load', toTop);
+  window.addEventListener('pageshow', function(){ toTop(); });
+  toTop();
 })();
 </script>
 </body>
