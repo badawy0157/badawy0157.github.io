@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if("scrollRestoration" in history){history.scrollRestoration="manual";}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="2026-12-10-v36">
+<meta name="build" content="2026-12-10-v37">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <title>فرصة — سيرة ذاتية ATS، وظايف، وخدمات</title>
 <meta name="description" content="فرصة: تجهيز سيرة ذاتية متوافقة مع ATS وكوفر ليتير، وظايف مقسمة بالبلد، وخدمات تفريغ صوتي وتدقيق عربي وإدخال بيانات.">
@@ -551,8 +551,8 @@ window.JOBS = [];
     });
   }
   normJobs();
-  var state = {region:'all', country:'all', cat:'all', q:'', shown:20};
   var PAGE = (window.matchMedia && window.matchMedia('(max-width:600px)').matches) ? 10 : 20;
+  var state = {region:'all', country:'all', cat:'all', q:'', shown:PAGE};
   var listEl=document.getElementById('list'), countEl=document.getElementById('count'), qEl=document.getElementById('q'), updEl=document.getElementById('updated'), moreEl=document.getElementById('more'), detailEl=document.getElementById('detail'), regionsEl=document.getElementById('regions');
   function t(k){ return (T[lang] && T[lang][k] !== undefined) ? T[lang][k] : (T.ar[k] !== undefined ? T.ar[k] : k); }
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
