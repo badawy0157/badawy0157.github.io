@@ -148,6 +148,8 @@ body.detail #cv,body.detail #jobs,body.detail #services,body.detail footer{displ
 .dlrow span{color:var(--muted)}
 .job h3 a{color:var(--ink);text-decoration:none}
 .job h3 a:hover{color:var(--accent);text-decoration:underline}
+.jobtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.jobtop h3{margin:0}
 .jobhint{font-size:12.5px;color:var(--muted);font-weight:400;margin-inline-start:6px;white-space:nowrap}
 
 </style>
@@ -794,10 +796,12 @@ window.JOBS = [
     var hideCountry = (state.region==='egypt');
     if(hideCountry){ cEl.hidden=true; if(labelEl) labelEl.hidden=true; state.country='all'; }
     else { cEl.hidden=false; if(labelEl) labelEl.hidden=false; }
+    var avail=[];
     Object.keys(t('countries')).forEach(function(k){
       var has = JOBS.some(function(j){ return j.country===k && (state.region==='all' || j.region===state.region); });
-      if(has) cs.push({v:k,l:t('countries')[k]});
+      if(has) avail.push(k);
     });
+    if(avail.length>1){ avail.forEach(function(k){ cs.push({v:k,l:t('countries')[k]}); }); }
     var ks=[{v:'all',l:t('all')}];
     Object.keys(t('cats')).forEach(function(k){ ks.push({v:k,l:t('cats')[k]}); });
     function make(el, items, key, onPick){
@@ -839,14 +843,17 @@ window.JOBS = [
   }
   function card(j){
     return '<article class="job">'
-      +'<h3><a href="#/job/'+encodeURIComponent(j.id)+'">'+esc(j.t)+'</a><span class="jobhint">'+esc(t('jobhint'))+' ›</span></h3>'
+      +'<div class="jobtop">'
+      +'<h3><a href="#/job/'+encodeURIComponent(j.id)+'">'+esc(j.t)+'</a></h3>'
+      +'<span class="jobhint">'+esc(t('jobhint'))+' ›</span>'
+      +'</div>'
       +'<div class="meta">'+esc(j.c)+(j.city?' — '+esc(j.city):'')+'</div>'
-      +'<div class="row"><div class="tags">'
+      +'<div class="tags" style="margin-top:8px">'
       +'<span class="tag tag-c">'+esc(t('countries')[j.country]||j.country)+'</span>'
       +'<span class="tag tag-k">'+esc(t('cats')[j.cat]||'')+'</span>'
       +langBadge(j)
       +'<span class="tag tag-d">'+esc(fmtDate(j.d))+'</span>'
-      +'</div><a class="apply" href="'+esc(j.u)+'" target="_blank" rel="noopener nofollow">'+esc(t('apply'))+'</a></div></article>';
+      +'</div></article>';
   }
   function render(){
     var rows=filtered();
