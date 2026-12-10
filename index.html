@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if("scrollRestoration" in history){history.scrollRestoration="manual";}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="2026-12-10-v6">
+<meta name="build" content="2026-12-10-v7">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <title>فرصة — سيرة ذاتية ATS، وظايف، وخدمات</title>
 <meta name="description" content="فرصة: تجهيز سيرة ذاتية متوافقة مع ATS وكوفر ليتير، وظايف مقسمة بالبلد، وخدمات تفريغ صوتي وتدقيق عربي وإدخال بيانات.">
@@ -156,6 +156,18 @@ body.fb footer{display:none}
 .jobtop h3{margin:0}
 .jobhint{font-size:12.5px;color:var(--muted);font-weight:400;margin-inline-start:6px;white-space:nowrap}
 
+
+#hero{padding:6px 0 2px}
+#hero .hh{font-size:25px;line-height:1.4;margin:0 0 12px;font-weight:900}
+#hero .hp{color:#4a4a4a;margin:0 0 10px;line-height:1.85;font-size:15px}
+.hcards{display:grid;gap:14px;margin-top:20px}
+@media(min-width:760px){.hcards{grid-template-columns:repeat(3,1fr)}}
+.hcard{display:block;background:var(--card,#fff);border:1px solid var(--line,#e6e1d8);border-radius:16px;padding:16px;text-decoration:none;color:inherit}
+.hcard:active{transform:scale(.995)}
+.hicon{width:38px;height:38px;border-radius:11px;background:#EFEAE3;display:flex;align-items:center;justify-content:center;color:var(--blue,#1B4D8C)}
+.hcard b{display:block;font-size:18px;margin:12px 0 6px}
+.hcard span{display:block;font-size:14px;color:#555;line-height:1.75}
+.hcard em{display:inline-block;margin-top:12px;font-style:normal;color:var(--blue,#1B4D8C);font-weight:700;font-size:14px}
 </style>
 </head>
 <body>
@@ -189,12 +201,22 @@ body.fb footer{display:none}
 
 <div class="wrap">
 <section id="detail" hidden></section>
+<section id="hero">
+<h1 class="hh" data-i18n="hero_h1">وظايف حديثة، وسيرة ذاتية تتقرا صح</h1>
+<p class="hp" data-i18n="hero_p1">الموقع بيجمع وظايف من إعلانات أصلية في الخليج ومصر وأوروبا، وبيجهّز سيرة ذاتية متوافقة مع أنظمة ATS، وبيوضّح إزاي التقديم على الوظيفة يتعمل صح.</p>
+<p class="hp" data-i18n="hero_p2">الوظايف بتتحدث كل ٦ ساعات، وكل وظيفة معاها تفاصيلها ولينك الإعلان الأصلي.</p>
+<div class="hcards">
+<a class="hcard" href="#jobs"><span class="hicon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><b data-i18n="hc_job_t">الوظايف</b><span data-i18n="hc_job_s">وظايف في الخليج ومصر وأوروبا، وتتحدث كل ٦ ساعات.</span><em data-i18n="hc_go">افتح</em></a>
+<a class="hcard" href="#services"><span class="hicon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 1 5.4-5.4l-2.6 2.6"/></svg></span><b data-i18n="hc_srv_t">الخدمات</b><span data-i18n="hc_srv_s">تجهيز السيرة، وكتابة الكوفر ليتير، ومراجعة التقديم.</span><em data-i18n="hc_go2">افتح</em></a>
+<a class="hcard" href="#cv"><span class="hicon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l4 4v14H7z"/><path d="M10 12h6M10 16h6"/></svg></span><b data-i18n="hc_cv_t">السيرة الذاتية</b><span data-i18n="hc_cv_s">سيرة بتتبني بشكل يقراه ATS، وتسليم PDF و Word.</span><em data-i18n="hc_go3">افتح</em></a>
+</div>
+</section>
 <section id="cv" style="border-top:0;margin-top:0">
 <header class="hero">
 <h1 data-i18n="cv_h1">سيرة ذاتية تتقرا صح — متوافقة مع ATS، ومعاها كوفر ليتير</h1>
 <p class="lead" data-i18n="cv_lead">خدمة تجهيز سيرة ذاتية احترافية: بتتبني وتتنسّق بشكل تقدر أنظمة التتبع (ATS) تقراه، ومعاها كوفر ليتير مكتوب للوظيفة نفسها. الشغل بيتعمل بإيد واحدة، والتسليم PDF و Word.</p>
 <div class="cta">
-<a class="btn wa" href="https://wa.me/201061900323" data-i18n="cta_cv">تواصل معايا واتساب</a>
+<a class="btn wa" href="https://wa.me/201061900323" data-i18n="cta_cv">تواصل على واتساب</a>
 </div>
 </header>
 
@@ -640,7 +662,7 @@ window.JOBS = [
       fb_p:"حابين نعرف لو عندك ملاحظة أو شكوى أو تعليق على الويب سايت، أو لو عندك وجهة نظر أو فكرة شايف إنها ممكن تحسّن الموقع — يا ريت تكتبها لنا.",
       fb_name:"الاسم (اختياري)", fb_contact:"الإيميل أو التليفون (اختياري)", fb_msg:"ملاحظتك", fb_send:"ابعت",
       fb_hint:"ملاحظتك بتوصل لصاحب الموقع على الإيميل، ومش بتظهر لأي حد.", fb_empty:"اكتب ملاحظتك الأول.",
-      cv_h1:"سيرة ذاتية تتقرا صح — متوافقة مع ATS، ومعاها كوفر ليتير",
+      hero_h1:"وظايف حديثة، وسيرة ذاتية تتقرا صح", hero_p1:"الموقع بيجمع وظايف من إعلانات أصلية في الخليج ومصر وأوروبا، وبيجهّز سيرة ذاتية متوافقة مع أنظمة ATS، وبيوضّح إزاي التقديم على الوظيفة يتعمل صح.", hero_p2:"الوظايف بتتحدث كل ٦ ساعات، وكل وظيفة معاها تفاصيلها ولينك الإعلان الأصلي.", hc_job_t:"الوظايف", hc_job_s:"وظايف في الخليج ومصر وأوروبا، وتتحدث كل ٦ ساعات.", hc_srv_t:"الخدمات", hc_srv_s:"تجهيز السيرة، وكتابة الكوفر ليتير، ومراجعة التقديم.", hc_cv_t:"السيرة الذاتية", hc_cv_s:"سيرة بتتبني بشكل يقراه ATS، وتسليم PDF و Word.", hc_go:"افتح", hc_go2:"افتح", hc_go3:"افتح", cv_h1:"سيرة ذاتية تتقرا صح — متوافقة مع ATS، ومعاها كوفر ليتير",
       cv_lead:"خدمة تجهيز سيرة ذاتية احترافية: بتتبني وتتنسّق بشكل تقدر أنظمة التتبع (ATS) تقراه، ومعاها كوفر ليتير مكتوب للوظيفة نفسها. الشغل بيتعمل بإيد واحدة، والتسليم PDF و Word.",
       cta_cv:"تواصل معايا واتساب", cta_services:"تواصل معايا واتساب",
       cv_why_h:"ليه سيرتك بتترمي؟",
@@ -705,7 +727,7 @@ window.JOBS = [
       fb_p:"We would like to hear any note, complaint or comment about this website, or any idea you think could make it better. Please write it here.",
       fb_name:"Name (optional)", fb_contact:"Email or phone (optional)", fb_msg:"Your note", fb_send:"Send",
       fb_hint:"Your note goes to the site owner by email; it is never shown to anyone.", fb_empty:"Write your note first.",
-      cv_h1:"A CV that gets read — ATS-friendly, with a cover letter",
+      hero_h1:"Fresh jobs, and a CV that actually gets read", hero_p1:"The site collects jobs from original postings in the Gulf, Egypt and Europe, builds an ATS-friendly CV, and shows how to apply the right way.", hero_p2:"Jobs refresh every 6 hours, and every job carries its details plus a link to the original posting.", hc_job_t:"Jobs", hc_job_s:"Jobs in the Gulf, Egypt and Europe, refreshed every 6 hours.", hc_srv_t:"Services", hc_srv_s:"CV building, cover letters and application review.", hc_cv_t:"CV", hc_cv_s:"A CV built to be read by ATS, delivered as PDF and Word.", hc_go:"Open", hc_go2:"Open", hc_go3:"Open", cv_h1:"A CV that gets read — ATS-friendly, with a cover letter",
       cv_lead:"A professional CV service: built and formatted so applicant tracking systems (ATS) can read it, with a cover letter written for the job itself. One person does the work, delivered as PDF and Word.",
       cta_cv:"Message me on WhatsApp", cta_services:"Message me on WhatsApp",
       cv_why_h:"Why your CV gets rejected",
@@ -907,6 +929,8 @@ window.JOBS = [
     forceTop();
   }
   function route(){
+    var hp=document.getElementById('hero');
+    if(hp) hp.hidden = (location.hash!=='');
     var m=location.hash.match(/^#\/job\/(.+)$/);
     var fb=document.getElementById('feedback');
     if(m){
@@ -967,7 +991,8 @@ window.JOBS = [
     if(e) e.preventDefault();
     if(location.hash){ history.replaceState(null,'',location.pathname+location.search); }
     document.body.classList.remove('detail'); detailEl.hidden=true;
-    window.scrollTo({top:0,left:0,behavior:'instant'});
+    route();
+    forceTop();
   }
   var bl=document.getElementById('brandLink'); if(bl) bl.addEventListener('click', goHome);
   var fbForm=document.getElementById('fbForm');
