@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if("scrollRestoration" in history){history.scrollRestoration="manual";}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="2026-12-10-v40">
+<meta name="build" content="2026-12-10-v41">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <title>فرصة — سيرة ذاتية ATS، وظايف، وخدمات</title>
 <meta name="description" content="فرصة: تجهيز سيرة ذاتية متوافقة مع ATS وكوفر ليتير، وظايف مقسمة بالبلد، وخدمات تفريغ صوتي وتدقيق عربي وإدخال بيانات.">
@@ -833,17 +833,15 @@ window.JOBS = [];
     applyLang(); route(); };
   applyLang();
   route();
+  var userScrolled=false;
+  function markUserScroll(){ userScrolled=true; }
+  window.addEventListener('touchstart', markUserScroll, {passive:true, once:true});
+  window.addEventListener('wheel', markUserScroll, {passive:true, once:true});
+  window.addEventListener('scroll', function(){ if(window.pageYOffset>6) userScrolled=true; }, {passive:true});
   function forceTop(){
-    function jump(){ try{ window.scrollTo({top:0,left:0,behavior:'instant'}); }catch(e){ window.scrollTo(0,0); } }
-    jump();
-    if(window.requestAnimationFrame) requestAnimationFrame(jump);
-    [60,200,500,1000,1800].forEach(function(ms){ setTimeout(jump, ms); });
+    if(userScrolled) return;
+    try{ window.scrollTo({top:0,left:0,behavior:'instant'}); }catch(e){ window.scrollTo(0,0); }
   }
-  function toTop(){ forceTop(); }
-  document.addEventListener('DOMContentLoaded', toTop);
-  window.addEventListener('load', toTop);
-  window.addEventListener('pageshow', function(){ toTop(); });
-  toTop();
 })();
 </script>
 <script>
@@ -870,17 +868,22 @@ window.JOBS = [];
     '<div>أسوأ فريم: <b id="pfW">—</b></div>'+
     '<div>المتوسط: <b id="pfA">—</b></div>'+
     '<div>فريمات فوق 32ms: <b id="pfC">0</b></div>'+
+    '<div>عدد مرات الرجوع لأول الصفحة: <b id="pfR">0</b></div>'+
     '<div class="ph">اضغط للتصفير</div>';
   document.body.appendChild(box);
-  var W=document.getElementById('pfW'),A=document.getElementById('pfA'),C=document.getElementById('pfC');
-  var worst=0,sum=0,n=0,over=0,active=false,last=0,timer=null,raf=null;
+  var W=document.getElementById('pfW'),A=document.getElementById('pfA'),C=document.getElementById('pfC'),R=document.getElementById('pfR');
+  var worst=0,sum=0,n=0,over=0,active=false,last=0,timer=null,raf=null,resets=0,prevY=0;
   function paint(){
     if(!n){ W.textContent='—'; A.textContent='—'; C.textContent='0'; return; }
     W.textContent=Math.round(worst)+'ms';
+    R.textContent=resets;
     A.textContent=(sum/n).toFixed(1)+'ms';
     C.textContent=over;
   }
   function loop(t){
+    var y=window.pageYOffset||0;
+    if(prevY>20 && y<5) resets++;
+    prevY=y;
     if(last){ var d=t-last; last=t;
       if(d>0 && d<1000){ if(d>worst) worst=d; sum+=d; n++; if(d>32) over++; paint(); } }
     else last=t;
@@ -893,7 +896,7 @@ window.JOBS = [];
   }
   function stopSoon(){ if(timer) clearTimeout(timer); timer=setTimeout(function(){ active=false; },350); }
   window.addEventListener('scroll',function(){ start(); stopSoon(); },{passive:true});
-  box.addEventListener('click',function(){ worst=0;sum=0;n=0;over=0; paint(); });
+  box.addEventListener('click',function(){ worst=0;sum=0;n=0;over=0;resets=0;prevY=window.pageYOffset||0; paint(); });
 })();
 </script>
 </body>
