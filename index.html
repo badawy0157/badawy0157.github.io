@@ -671,16 +671,21 @@ window.JOBS = [
     Object.keys(t('countries')).forEach(function(k){cs.push({v:k,l:t('countries')[k]});});
     var ks=[{v:'all',l:t('all')}];
     Object.keys(t('cats')).forEach(function(k){ks.push({v:k,l:t('cats')[k]});});
-    function build(el, items, key){
+    function make(el, items, key){
       items.forEach(function(it){
         var b=document.createElement('button');
         b.className='chip'; b.type='button'; b.textContent=it.l;
         b.setAttribute('aria-pressed', state[key]===it.v ? 'true':'false');
-        b.addEventListener('click', function(){ state[key]=it.v; build(el,items,key); render(); });
+        b.addEventListener('click', function(){
+          state[key]=it.v;
+          renderChips();
+          render();
+        });
         el.appendChild(b);
       });
     }
-    build(cEl, cs, 'country'); build(kEl, ks, 'cat');
+    make(cEl, cs, 'country');
+    make(kEl, ks, 'cat');
   }
   function render(){
     var rows=JOBS.filter(function(j){
