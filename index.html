@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if("scrollRestoration" in history){history.scrollRestoration="manual";}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="2026-12-10-v50">
+<meta name="build" content="2026-12-10-v51">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <title>فرصة — سيرة ذاتية ATS، وظايف، وخدمات</title>
 <meta name="description" content="فرصة: تجهيز سيرة ذاتية متوافقة مع ATS وكوفر ليتير، وظايف مقسمة بالبلد، وخدمات تفريغ صوتي وتدقيق عربي وإدخال بيانات.">
@@ -255,6 +255,7 @@ section{scroll-margin-top:90px}
 <button class="menuclose" id="menuClose" aria-label="close">✕</button>
 <a href="#" data-i18n="nav_home">الرئيسية</a>
 <a href="#jobs" data-i18n="nav_jobs">الوظايف</a>
+<a href="#jobs" id="menuOpenNat" data-i18n="nav_open">وظائف لجميع الجنسيات</a>
 <a href="#services" data-i18n="nav_services">الخدمات</a>
 <a href="#cv" data-i18n="nav_cv">السيرة الذاتية</a>
 <a href="#/feedback" data-i18n="nav_feedback">رأيك</a>
@@ -322,6 +323,8 @@ section{scroll-margin-top:90px}
 <div class="chips" id="countries" role="group"></div>
 <div class="chips-label" data-i18n="cat_label">المجال</div>
 <div class="chips" id="cats" role="group"></div>
+<div class="chips-label" data-i18n="nat_label">الجنسية</div>
+<div class="chips" id="nats" role="group"></div>
 </div>
 
 <div class="searchwrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="q" placeholder="ابحث بالمسمى أو الشركة أو المدينة" data-i18n-ph="search_ph" aria-label="search"></div>
@@ -466,7 +469,7 @@ window.JOBS = [];
       before_3:"الملفات اللي بتتبعت مش بتتشارك مع حد، وبتتمسح بعد التسليم لو طلبت.",
       footer:"فرصة — سيرة ذاتية ATS، وظايف، وخدمات",
       all:"الكل", count:"عدد النتايج: {n}", updated:"آخر تحديث: {d} — عدد الوظايف: {n}",
-      empty:"مفيش وظايف بالكلمة دي — جرّب كلمة تانية أو غيّر البلد.",
+      empty:"مفيش وظايف بالكلمة دي — جرّب كلمة تانية أو غيّر البلد.", empty_nat:"مفيش وظايف مفتوحة لكل الجنسيات في الفلتر الحالي — جرّب تشيل فلتر البلد أو المجال.", nat_label:"الجنسية", nat_open:"وظائف لجميع الجنسيات", nav_open:"وظائف لجميع الجنسيات",
       countries:{AE:"الإمارات",SA:"السعودية",QA:"قطر",KW:"الكويت",OM:"عمان",BH:"البحرين",EG:"مصر",IT:"إيطاليا"},
       region_label:"المنطقة", regions:{gulf:"الخليج",egypt:"مصر",europe:"أوروبا"},
       more:"حمّل المزيد", clear_filters:"امسح الفلاتر", back:"رجوع للوظايف", jobhint:"وصف الوظيفة",
@@ -531,7 +534,7 @@ window.JOBS = [];
       before_3:"Files you send are not shared with anyone, and are deleted after delivery if you ask.",
       footer:"Forsa — ATS CV, jobs, and services",
       all:"All", count:"Results: {n}", updated:"Last updated: {d} — {n} jobs",
-      empty:"No jobs match that word — try another word or change the country.",
+      empty:"No jobs match that word — try another word or change the country.", empty_nat:"No jobs open to all nationalities in this filter — try clearing the country or field filter.", nat_label:"Nationality", nat_open:"Jobs open to all nationalities", nav_open:"Jobs open to all nationalities",
       countries:{AE:"UAE",SA:"Saudi Arabia",QA:"Qatar",KW:"Kuwait",OM:"Oman",BH:"Bahrain",EG:"Egypt",IT:"Italy"},
       region_label:"Region", regions:{gulf:"Gulf",egypt:"Egypt",europe:"Europe"},
       more:"Load more", clear_filters:"Clear filters", back:"Back to jobs", jobhint:"Job details",
@@ -555,7 +558,7 @@ window.JOBS = [];
   }
   normJobs();
   var PAGE = (window.matchMedia && window.matchMedia('(max-width:600px)').matches) ? 10 : 20;
-  var state = {region:'all', country:'all', cat:'all', q:'', shown:PAGE};
+  var state = {region:'all', country:'all', cat:'all', nat:'all', q:'', shown:PAGE};
   var listEl=document.getElementById('list'), countEl=document.getElementById('count'), qEl=document.getElementById('q'), updEl=document.getElementById('updated'), moreEl=document.getElementById('more'), detailEl=document.getElementById('detail'), regionsEl=document.getElementById('regions');
   function t(k){ return (T[lang] && T[lang][k] !== undefined) ? T[lang][k] : (T.ar[k] !== undefined ? T.ar[k] : k); }
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -572,7 +575,7 @@ window.JOBS = [];
     var key = ar2en[m[2]] || m[2];
     return m[1] + ' ' + key;
   }
-  function clearFilters(){ state.region='all'; state.country='all'; state.cat='all'; state.q=''; state.shown=PAGE; if(qEl) qEl.value=''; renderChips(); render(); }
+  function clearFilters(){ state.region='all'; state.country='all'; state.cat='all'; state.nat='all'; state.q=''; state.shown=PAGE; if(qEl) qEl.value=''; renderChips(); render(); }
   function renderChips(){
     var cEl=document.getElementById('countries'), kEl=document.getElementById('cats');
     cEl.innerHTML=''; kEl.innerHTML=''; regionsEl.innerHTML='';
@@ -608,6 +611,8 @@ window.JOBS = [];
     make(regionsEl, regs, 'region', function(){ state.country='all'; });
     make(cEl, cs, 'country');
     make(kEl, ks, 'cat');
+    var nEl=document.getElementById('nats');
+    if(nEl){ nEl.innerHTML=''; make(nEl, [{v:'all',l:t('all')},{v:'open',l:t('nat_open')}], 'nat'); }
   }
   var ARSYN={'اداري':['admin','administrative','administrator','data entry'],'إداري':['admin','administrative','administrator','data entry'],'ادارى':['admin','administrative','administrator','data entry'],
     'مبيعات':['sales'],'خدمة عملاء':['customer service','call center','customer care','customer support','guest service'],'خدمه عملاء':['customer service','call center','customer care','customer support'],
@@ -646,6 +651,7 @@ window.JOBS = [];
       if(state.region!=='all' && j.region!==state.region) return false;
       if(state.country!=='all' && j.country!==state.country) return false;
       if(state.cat!=='all' && j.cat!==state.cat) return false;
+      if(state.nat==='open' && j.nat!=='open') return false;
       if(q && !matchQ(j, norm(q))) return false;
       return true;
     });
@@ -681,7 +687,8 @@ window.JOBS = [];
     var rows=filtered();
     countEl.textContent = t('count').replace('{n}', rows.length);
     if(!rows.length){
-      listEl.innerHTML='<div class="empty"><p>'+esc(t('empty'))+'</p><button class="btn ghost" id="clearf" type="button">'+esc(t('clear_filters'))+'</button></div>';
+      var emptyMsg = (state.nat==='open') ? t('empty_nat') : t('empty');
+      listEl.innerHTML='<div class="empty"><p>'+esc(emptyMsg)+'</p><button class="btn ghost" id="clearf" type="button">'+esc(t('clear_filters'))+'</button></div>';
       var cb=document.getElementById('clearf'); if(cb) cb.addEventListener('click', clearFilters);
       moreEl.hidden=true;
       return;
@@ -787,6 +794,8 @@ window.JOBS = [];
   document.getElementById('menuClose').addEventListener('click', function(){ menu.classList.remove('open'); document.getElementById('menuBtn').setAttribute('aria-expanded','false'); });
   menu.addEventListener('click', function(e){ if(e.target===menu){ menu.classList.remove('open'); document.getElementById('menuBtn').setAttribute('aria-expanded','false'); } });
   [].forEach.call(menu.querySelectorAll('a'), function(a){ a.addEventListener('click', function(){ menu.classList.remove('open'); document.getElementById('menuBtn').setAttribute('aria-expanded','false'); }); });
+  var moNat=document.getElementById('menuOpenNat');
+  if(moNat) moNat.addEventListener('click', function(){ state.nat='open'; state.shown=PAGE; renderChips(); render(); });
   var langMenu=document.getElementById('langMenu'), langBtn=document.getElementById('langBtn');
   langBtn.addEventListener('click', function(e){
     e.stopPropagation();
