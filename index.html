@@ -732,8 +732,9 @@ window.JOBS = [
   var JOBS = window.JOBS || [];
   var lang = localStorage.getItem('forsa_lang') === 'en' ? 'en' : 'ar';
   var EU=['IT','ES','DE','FR','NL','PT','GR','BE','AT','IE','PL','SE','DK','FI','CZ','RO','HU'];
-  JOBS.forEach(function(j){
+  JOBS.forEach(function(j,i){
     if(!j.region){ j.region = (j.country==='EG') ? 'egypt' : (EU.indexOf(j.country)>-1 ? 'europe' : 'gulf'); }
+    if(!j.id){ var mm=String(j.u||'').match(/([^\/]+)\/?$/); j.id=(mm?mm[1]:'job')+'-'+i; }
   });
   var state = {region:'all', country:'all', cat:'all', q:'', shown:20};
   var PAGE = 20;
