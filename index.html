@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if("scrollRestoration" in history){history.scrollRestoration="manual";}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="2026-12-10-v15">
+<meta name="build" content="2026-12-10-v16">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <title>فرصة — سيرة ذاتية ATS، وظايف، وخدمات</title>
 <meta name="description" content="فرصة: تجهيز سيرة ذاتية متوافقة مع ATS وكوفر ليتير، وظايف مقسمة بالبلد، وخدمات تفريغ صوتي وتدقيق عربي وإدخال بيانات.">
@@ -184,6 +184,15 @@ section{margin-top:16px}
 body.pg-cv #cv{display:block}
 body.pg-srv #services{display:block}
 body.pg-cv #jobs{display:none}
+
+/* --- v16: unify on services-page metrics --- */
+.job{padding:16px 18px;margin-top:12px;border-radius:14px;border:1px solid #e8e5de}
+.job h3{font-size:17px;line-height:1.5;margin:0 0 6px}
+.card{padding:16px 18px;border-radius:14px}
+#hero .hh{font-size:26px;line-height:1.4}
+#jobs{display:none}
+body.pg-jobs #jobs{display:block}
+body.pg-jobs #services{display:none}
 </style>
 </head>
 <body>
@@ -945,7 +954,8 @@ window.JOBS = [
     var h0 = location.hash;
     document.body.classList.toggle('pg-cv', h0==='#cv');
     document.body.classList.toggle('pg-srv', h0==='#services');
-    if(hp) hp.hidden = (h0.indexOf('#/')===0 || h0==='#cv' || h0==='#services');
+    document.body.classList.toggle('pg-jobs', h0==='#jobs');
+    if(hp) hp.hidden = (h0.indexOf('#/')===0 || h0==='#cv' || h0==='#services' || h0==='#jobs');
     var m=location.hash.match(/^#\/job\/(.+)$/);
     var fb=document.getElementById('feedback');
     if(m){
