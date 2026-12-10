@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if("scrollRestoration" in history){history.scrollRestoration="manual";}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="2026-12-10-v23">
+<meta name="build" content="2026-12-10-v24">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <title>فرصة — سيرة ذاتية ATS، وظايف، وخدمات</title>
 <meta name="description" content="فرصة: تجهيز سيرة ذاتية متوافقة مع ATS وكوفر ليتير، وظايف مقسمة بالبلد، وخدمات تفريغ صوتي وتدقيق عربي وإدخال بيانات.">
@@ -206,6 +206,14 @@ body.pg-cv #cv{display:block}
 #hero{text-align:center}
 #hero .hh,#hero .hp{margin-inline:auto;max-width:34ch;text-wrap:balance}
 #hero .cta{display:flex;justify-content:center}
+
+/* --- v24 search + copy --- */
+.searchwrap{position:relative}
+.searchwrap svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:#6B7280;pointer-events:none}
+#q{width:100%;box-sizing:border-box;background:#fff;border:1px solid #D6DCE5;border-radius:10px;padding:12px 44px 12px 14px;font-size:15px;color:#111}
+#q::placeholder{color:#6B7280;opacity:1}
+#q:focus{outline:2px solid rgba(27,77,140,.35);outline-offset:1px}
+#cv h1{font-size:20px;line-height:1.45;font-weight:700;margin:6px 0 14px}
 </style>
 </head>
 <body>
@@ -246,7 +254,7 @@ body.pg-cv #cv{display:block}
 </section>
 <section id="cv" style="border-top:0;margin-top:0">
 <header class="hero">
-<h1 data-i18n="cv_h1">سيرة ذاتية تتقرا صح — متوافقة مع ATS، ومعاها كوفر ليتير</h1>
+<h1 data-i18n="cv_h1" style="text-align:center;text-wrap:balance">سيرة ذاتية تتقرى صح ومتوافقة مع نظام ATS ومعاها كمان Cover letter بالـ English</h1>
 <p class="lead" data-i18n="cv_lead">خدمة تجهيز سيرة ذاتية احترافية: بتتبني وتتنسّق بشكل تقدر أنظمة التتبع (ATS) تقراه، ومعاها كوفر ليتير مكتوب للوظيفة نفسها. الشغل بيتعمل بإيد واحدة، والتسليم PDF و Word.</p>
 <div class="cta">
 <a class="btn wa" href="https://wa.me/201061900323" data-i18n="cta_cv">تواصل على واتساب</a>
@@ -293,7 +301,7 @@ body.pg-cv #cv{display:block}
 <p class="count" id="updated"></p>
 
 <div class="controls">
-<input type="search" id="q" placeholder="ابحث بالمسمى أو الشركة أو المدينة" data-i18n-ph="search_ph" aria-label="search">
+<div class="searchwrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="q" placeholder="ابحث بالمسمى أو الشركة أو المدينة" data-i18n-ph="search_ph" aria-label="search"></div>
 <div class="chips-label" data-i18n="region_label">المنطقة</div>
 <div class="chips" id="regions" role="group"></div>
 <div class="chips-label" id="countryLabel" data-i18n="country_label">البلد</div>
@@ -695,7 +703,7 @@ window.JOBS = [
       fb_p:"حابين نعرف لو عندك ملاحظة أو شكوى أو تعليق على الويب سايت، أو لو عندك وجهة نظر أو فكرة شايف إنها ممكن تحسّن الموقع — يا ريت تكتبها لنا.",
       fb_name:"الاسم (اختياري)", fb_contact:"الإيميل أو التليفون (اختياري)", fb_msg:"ملاحظتك", fb_send:"ابعت",
       fb_hint:"ملاحظتك بتوصل لصاحب الموقع على الإيميل، ومش بتظهر لأي حد.", fb_empty:"اكتب ملاحظتك الأول.",
-      hero_h1:"مكانك الصح تلاقي وظيفة وتعمل CV محترم يتقبل في أي مكان", hero_p1:"الموقع بيجمع وظايف من إعلانات أصلية في الخليج ومصر وأوروبا، وبيجهّز سيرة ذاتية متوافقة مع أنظمة ATS، وبيوضّح إزاي التقديم على الوظيفة يتعمل صح.", hero_p2:"الوظايف بتتحدث كل ٦ ساعات، وكل وظيفة معاها تفاصيلها ولينك الإعلان الأصلي.", hc_job_t:"الوظايف", hc_job_s:"وظايف في الخليج ومصر وأوروبا، وتتحدث كل ٦ ساعات.", hc_srv_t:"الخدمات", hc_srv_s:"تجهيز السيرة، وكتابة الكوفر ليتير، ومراجعة التقديم.", hc_cv_t:"السيرة الذاتية", hc_cv_s:"سيرة بتتبني بشكل يقراه ATS، وتسليم PDF و Word.", hc_go:"افتح", hc_go2:"افتح", hc_go3:"افتح", cv_h1:"سيرة ذاتية تتقرا صح — متوافقة مع ATS، ومعاها كوفر ليتير",
+      hero_h1:"مكانك الصح تلاقي وظيفة وتعمل CV محترم يتقبل في أي مكان", hero_p1:"الموقع بيجمع وظايف من إعلانات أصلية في الخليج ومصر وأوروبا، وبيجهّز سيرة ذاتية متوافقة مع أنظمة ATS، وبيوضّح إزاي التقديم على الوظيفة يتعمل صح.", hero_p2:"الوظايف بتتحدث كل ٦ ساعات، وكل وظيفة معاها تفاصيلها ولينك الإعلان الأصلي.", hc_job_t:"الوظايف", hc_job_s:"وظايف في الخليج ومصر وأوروبا، وتتحدث كل ٦ ساعات.", hc_srv_t:"الخدمات", hc_srv_s:"تجهيز السيرة، وكتابة الكوفر ليتير، ومراجعة التقديم.", hc_cv_t:"السيرة الذاتية", hc_cv_s:"سيرة بتتبني بشكل يقراه ATS، وتسليم PDF و Word.", hc_go:"افتح", hc_go2:"افتح", hc_go3:"افتح", cv_h1:"سيرة ذاتية تتقرى صح ومتوافقة مع نظام ATS ومعاها كمان Cover letter بالـ English",
       cv_lead:"خدمة تجهيز سيرة ذاتية احترافية: بتتبني وتتنسّق بشكل تقدر أنظمة التتبع (ATS) تقراه، ومعاها كوفر ليتير مكتوب للوظيفة نفسها. الشغل بيتعمل بإيد واحدة، والتسليم PDF و Word.",
       cta_cv:"تواصل معايا واتساب", cta_services:"تواصل معايا واتساب",
       cv_why_h:"ليه سيرتك بتترمي؟",
@@ -740,8 +748,8 @@ window.JOBS = [
       before_2:"الشغل المستعجل يتقال من الأول، والرد بيوضح أقرب ميعاد تسليم.",
       before_3:"الملفات اللي بتتبعت مش بتتشارك مع حد، وبتتمسح بعد التسليم لو طلبت.",
       footer:"فرصة — سيرة ذاتية ATS، وظايف، وخدمات",
-      all:"الكل", count:"عرض {n} وظيفة", updated:"آخر تحديث: {d} — عدد الوظايف: {n}",
-      empty:"مفيش وظايف مطابقة للفلتر ده دلوقتي. جرّب كلمة تانية أو غيّر البلد.",
+      all:"الكل", count:"عدد النتايج: {n}", updated:"آخر تحديث: {d} — عدد الوظايف: {n}",
+      empty:"مفيش وظايف بالكلمة دي — جرّب كلمة تانية أو غيّر البلد.",
       countries:{AE:"الإمارات",SA:"السعودية",QA:"قطر",KW:"الكويت",OM:"عمان",BH:"البحرين",EG:"مصر",IT:"إيطاليا"},
       region_label:"المنطقة", regions:{gulf:"الخليج",egypt:"مصر",europe:"أوروبا"},
       more:"حمّل المزيد", clear_filters:"امسح الفلاتر", back:"رجوع للوظايف", jobhint:"وصف الوظيفة",
@@ -760,7 +768,7 @@ window.JOBS = [
       fb_p:"We would like to hear any note, complaint or comment about this website, or any idea you think could make it better. Please write it here.",
       fb_name:"Name (optional)", fb_contact:"Email or phone (optional)", fb_msg:"Your note", fb_send:"Send",
       fb_hint:"Your note goes to the site owner by email; it is never shown to anyone.", fb_empty:"Write your note first.",
-      hero_h1:"The right place to find a job and build a CV that gets accepted anywhere", hero_p1:"The site collects jobs from original postings in the Gulf, Egypt and Europe, builds an ATS-friendly CV, and shows how to apply the right way.", hero_p2:"Jobs refresh every 6 hours, and every job carries its details plus a link to the original posting.", hc_job_t:"Jobs", hc_job_s:"Jobs in the Gulf, Egypt and Europe, refreshed every 6 hours.", hc_srv_t:"Services", hc_srv_s:"CV building, cover letters and application review.", hc_cv_t:"CV", hc_cv_s:"A CV built to be read by ATS, delivered as PDF and Word.", hc_go:"Open", hc_go2:"Open", hc_go3:"Open", cv_h1:"A CV that gets read — ATS-friendly, with a cover letter",
+      hero_h1:"The right place to find a job and build a CV that gets accepted anywhere", hero_p1:"The site collects jobs from original postings in the Gulf, Egypt and Europe, builds an ATS-friendly CV, and shows how to apply the right way.", hero_p2:"Jobs refresh every 6 hours, and every job carries its details plus a link to the original posting.", hc_job_t:"Jobs", hc_job_s:"Jobs in the Gulf, Egypt and Europe, refreshed every 6 hours.", hc_srv_t:"Services", hc_srv_s:"CV building, cover letters and application review.", hc_cv_t:"CV", hc_cv_s:"A CV built to be read by ATS, delivered as PDF and Word.", hc_go:"Open", hc_go2:"Open", hc_go3:"Open", cv_h1:"A CV that reads well, ATS-friendly, with an English cover letter",
       cv_lead:"A professional CV service: built and formatted so applicant tracking systems (ATS) can read it, with a cover letter written for the job itself. One person does the work, delivered as PDF and Word.",
       cta_cv:"Message me on WhatsApp", cta_services:"Message me on WhatsApp",
       cv_why_h:"Why your CV gets rejected",
@@ -805,8 +813,8 @@ window.JOBS = [
       before_2:"Rush work should be mentioned first, and the reply states the earliest delivery.",
       before_3:"Files you send are not shared with anyone, and are deleted after delivery if you ask.",
       footer:"Forsa — ATS CV, jobs, and services",
-      all:"All", count:"{n} jobs", updated:"Last updated: {d} — {n} jobs",
-      empty:"No jobs match this filter right now. Try another word or change the country.",
+      all:"All", count:"Results: {n}", updated:"Last updated: {d} — {n} jobs",
+      empty:"No jobs match that word — try another word or change the country.",
       countries:{AE:"UAE",SA:"Saudi Arabia",QA:"Qatar",KW:"Kuwait",OM:"Oman",BH:"Bahrain",EG:"Egypt",IT:"Italy"},
       region_label:"Region", regions:{gulf:"Gulf",egypt:"Egypt",europe:"Europe"},
       more:"Load more", clear_filters:"Clear filters", back:"Back to jobs", jobhint:"Job details",
@@ -881,16 +889,44 @@ window.JOBS = [
     make(cEl, cs, 'country');
     make(kEl, ks, 'cat');
   }
+  var ARSYN={'اداري':['admin','administrative','administrator','data entry'],'إداري':['admin','administrative','administrator','data entry'],'ادارى':['admin','administrative','administrator','data entry'],
+    'مبيعات':['sales'],'خدمة عملاء':['customer service','call center','customer care','customer support','guest service'],'خدمه عملاء':['customer service','call center','customer care','customer support'],
+    'موارد بشرية':['hr','human resources','recruit','talent','people'],'موارد بشريه':['hr','human resources','recruit','talent','people'],
+    'استقبال':['receptionist','front desk','reception'],'سبا':['spa'],'محاسبة':['account','accounting','finance'],'تسويق':['marketing'],
+    'توظيف':['recruit','talent','hr'],'سكرتير':['secretary','secretarial'],'مدير':['manager','head','director','lead'],'مساعد':['assistant'],
+    'مهندس':['engineer'],'مطاعم':['horeca','restaurant','food'],'ضيافة':['guest','hospitality'],'امن':['security'],'سائق':['driver']};
+  function norm(x){
+    return String(x||'').toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g,'')
+      .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ـ/g,'')
+      .replace(/\s+/g,' ').trim();
+  }
+  var AR_CITY={};
+  function haystack(j){
+    if(!j._h){
+      var car = j.car || '';
+      var cAr = (t('countries')||{})[j.country] || '';
+      var kAr = (t('cats')||{})[j.cat] || '';
+      var en  = [j.t, j.c, j.city, EN_C[j.country]||'', EN_K[j.cat]||''].join(' ');
+      j._h = norm(en + ' ' + car + ' ' + cAr + ' ' + kAr + ' ' + (j.desc||'').slice(0,400));
+    }
+    return j._h;
+  }
+  function matchQ(j, q){
+    if(!q) return true;
+    var h = haystack(j);
+    if(h.indexOf(q) !== -1) return true;
+    var syn = ARSYN[q];
+    if(syn){ for(var i=0;i<syn.length;i++){ if(h.indexOf(norm(syn[i]))!==-1) return true; } }
+    return false;
+  }
   function filtered(){
     var q=state.q.toLowerCase();
     return JOBS.filter(function(j){
       if(state.region!=='all' && j.region!==state.region) return false;
       if(state.country!=='all' && j.country!==state.country) return false;
       if(state.cat!=='all' && j.cat!==state.cat) return false;
-      if(q){
-        var hay=(j.t+' '+j.c+' '+j.city+' '+(t('cats')[j.cat]||'')).toLowerCase();
-        if(hay.indexOf(q)===-1) return false;
-      }
+      if(q && !matchQ(j, norm(q))) return false;
       return true;
     });
   }
