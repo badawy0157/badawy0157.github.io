@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if("scrollRestoration" in history){history.scrollRestoration="manual";}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="2026-12-10-v27">
+<meta name="build" content="2026-12-10-v28">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <title>فرصة — سيرة ذاتية ATS، وظايف، وخدمات</title>
 <meta name="description" content="فرصة: تجهيز سيرة ذاتية متوافقة مع ATS وكوفر ليتير، وظايف مقسمة بالبلد، وخدمات تفريغ صوتي وتدقيق عربي وإدخال بيانات.">
@@ -214,6 +214,14 @@ body.pg-cv #cv{display:block}
 #q::placeholder{color:#6B7280;opacity:1}
 #q:focus{outline:2px solid rgba(27,77,140,.35);outline-offset:1px}
 #cv h1{font-size:20px;line-height:1.45;font-weight:700;margin:6px 0 14px}
+
+/* --- v28 overflow guards --- */
+html,body{max-width:100%;overflow-x:hidden}
+img,svg{max-width:100%}
+.chips{flex-wrap:wrap;max-width:100%}
+.wrap,.wrap>*{max-width:100%;box-sizing:border-box}
+.chips>*,.job,.job *{min-width:0}
+.job h3,.job .meta,#detail h2,.dlrow b{overflow-wrap:anywhere;word-break:break-word}
 </style>
 </head>
 <body>
