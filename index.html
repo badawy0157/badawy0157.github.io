@@ -122,9 +122,25 @@ input[type=search]:focus{outline:2px solid rgba(27,77,140,.25);border-color:var(
 .chip[aria-pressed=true]:hover{background:var(--accent-d)}
 .tag{background:#F3F1EC;color:#4E5652}
 .tag-c,.tag-k{background:#EFEAE3;color:#3A3A36}
+.tag-l{background:#E9EFF7;color:#163F73}
 .steps li::before{background:#E9EFF7;color:#163F73}
 .ad-slot{border-color:#E3DFD6;color:#7C7669;background:#FCFCFB}
 footer{border-top:1px solid var(--line);color:var(--muted)}
+.morewrap{display:flex;justify-content:center;margin:16px 0 6px}
+.more{background:#fff;border:1px solid var(--accent);color:var(--accent);font:inherit;font-weight:600;padding:12px 22px;border-radius:12px;cursor:pointer}
+.more:hover{background:#E9EFF7}
+.btn.ghost{background:#fff;border:1px solid var(--accent);color:var(--accent);font:inherit;font-weight:600;padding:10px 18px;border-radius:10px;cursor:pointer}
+.empty p{margin:0 0 12px}
+body.detail #cv,body.detail #jobs,body.detail #services,body.detail footer{display:none}
+#detail{padding:18px 14px 10px}
+.back{display:inline-block;margin-bottom:10px;font-size:15px;text-decoration:none;font-weight:600}
+.dl{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.dlrow{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px;font-size:15px}
+.dlrow span{color:var(--muted)}
+.job h3 a{color:var(--ink);text-decoration:none}
+.job h3 a:hover{color:var(--accent);text-decoration:underline}
+.jobhint{font-size:12.5px;color:var(--muted);font-weight:400;margin-inline-start:6px;white-space:nowrap}
+
 </style>
 </head>
 <body>
@@ -155,6 +171,7 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
 </div>
 
 <div class="wrap">
+<section id="detail" hidden></section>
 <section id="cv" style="border-top:0;margin-top:0">
 <header class="hero">
 <h1 data-i18n="cv_h1">سيرة ذاتية تتقرا صح — متوافقة مع ATS، ومعاها كوفر ليتير</h1>
@@ -205,6 +222,8 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
 
 <div class="controls">
 <input type="search" id="q" placeholder="ابحث بالمسمى أو الشركة أو المدينة" data-i18n-ph="search_ph" aria-label="search">
+<div class="chips-label" data-i18n="region_label">المنطقة</div>
+<div class="chips" id="regions" role="group"></div>
 <div class="chips-label" data-i18n="country_label">البلد</div>
 <div class="chips" id="countries" role="group"></div>
 <div class="chips-label" data-i18n="cat_label">المجال</div>
@@ -213,6 +232,7 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
 
 <p class="count" id="count"></p>
 <div id="list"></div>
+<div class="morewrap"><button id="more" class="more" type="button" data-i18n="more" hidden>حمّل المزيد</button></div>
 
 <div class="ad-slot" data-i18n="ad_slot" aria-hidden="true">مساحة إعلانية</div>
 </section>
@@ -636,7 +656,13 @@ window.JOBS = [
       footer:"فرصة — سيرة ذاتية ATS، وظايف، وخدمات",
       all:"الكل", count:"عرض {n} وظيفة", updated:"آخر تحديث: {d} — عدد الوظايف: {n}",
       empty:"مفيش وظايف مطابقة للفلتر ده دلوقتي. جرّب كلمة تانية أو غيّر البلد.",
-      countries:{AE:"الإمارات",SA:"السعودية",QA:"قطر",KW:"الكويت",OM:"عمان",BH:"البحرين"},
+      countries:{AE:"الإمارات",SA:"السعودية",QA:"قطر",KW:"الكويت",OM:"عمان",BH:"البحرين",EG:"مصر",IT:"إيطاليا"},
+      region_label:"المنطقة", regions:{gulf:"الخليج",egypt:"مصر",europe:"أوروبا"},
+      more:"حمّل المزيد", clear_filters:"امسح الفلاتر", back:"رجوع للوظايف", jobhint:"وصف الوظيفة",
+      job_desc_h:"وصف الوظيفة", job_req_h:"المتطلبات",
+      desc_missing:"الوصف الكامل على صفحة الإعلان الأصلي.", req_missing:"المتطلبات مكتوبة على صفحة الإعلان الأصلي.",
+      apply_job:"تقديم على الوظيفة", posted:"تاريخ النشر", place:"المكان", worktype:"طبيعة العمل", salary:"الراتب", langreq:"اللغة المطلوبة",
+      source_note:"الوظيفة من إعلان أصلي على موقع خارجي، والتقديم بيتم هناك.",
       cats:{admin:"إداري",cs:"خدمة عملاء",sales:"مبيعات",hr:"موارد بشرية"},
       months:{Jan:"يناير",Feb:"فبراير",Mar:"مارس",Apr:"أبريل",May:"مايو",Jun:"يونيو",Jul:"يوليو",Aug:"أغسطس",Sep:"سبتمبر",Oct:"أكتوبر",Nov:"نوفمبر",Dec:"ديسمبر"},
       dateLabel:"10 ديسمبر 2026"
@@ -691,7 +717,13 @@ window.JOBS = [
       footer:"Forsa — ATS CV, jobs, and services",
       all:"All", count:"{n} jobs", updated:"Last updated: {d} — {n} jobs",
       empty:"No jobs match this filter right now. Try another word or change the country.",
-      countries:{AE:"UAE",SA:"Saudi Arabia",QA:"Qatar",KW:"Kuwait",OM:"Oman",BH:"Bahrain"},
+      countries:{AE:"UAE",SA:"Saudi Arabia",QA:"Qatar",KW:"Kuwait",OM:"Oman",BH:"Bahrain",EG:"Egypt",IT:"Italy"},
+      region_label:"Region", regions:{gulf:"Gulf",egypt:"Egypt",europe:"Europe"},
+      more:"Load more", clear_filters:"Clear filters", back:"Back to jobs", jobhint:"Job details",
+      job_desc_h:"Job description", job_req_h:"Requirements",
+      desc_missing:"The full description is on the original posting page.", req_missing:"Requirements are listed on the original posting page.",
+      apply_job:"Apply for this job", posted:"Posted", place:"Location", worktype:"Work type", salary:"Salary", langreq:"Language",
+      source_note:"This job comes from an original posting on an external site; applications happen there.",
       cats:{admin:"Admin",cs:"Customer service",sales:"Sales",hr:"HR"},
       months:{Jan:"Jan",Feb:"Feb",Mar:"Mar",Apr:"Apr",May:"May",Jun:"Jun",Jul:"Jul",Aug:"Aug",Sep:"Sep",Oct:"Oct",Nov:"Nov",Dec:"Dec"},
       dateLabel:"10 Dec 2026"
@@ -699,61 +731,138 @@ window.JOBS = [
   };
   var JOBS = window.JOBS || [];
   var lang = localStorage.getItem('forsa_lang') === 'en' ? 'en' : 'ar';
-  var state = {country:'all', cat:'all', q:''};
-  var listEl=document.getElementById('list'), countEl=document.getElementById('count'), qEl=document.getElementById('q'), updEl=document.getElementById('updated');
+  var EU=['IT','ES','DE','FR','NL','PT','GR','BE','AT','IE','PL','SE','DK','FI','CZ','RO','HU'];
+  JOBS.forEach(function(j){
+    if(!j.region){ j.region = (j.country==='EG') ? 'egypt' : (EU.indexOf(j.country)>-1 ? 'europe' : 'gulf'); }
+  });
+  var state = {region:'all', country:'all', cat:'all', q:'', shown:20};
+  var PAGE = 20;
+  var listEl=document.getElementById('list'), countEl=document.getElementById('count'), qEl=document.getElementById('q'), updEl=document.getElementById('updated'), moreEl=document.getElementById('more'), detailEl=document.getElementById('detail'), regionsEl=document.getElementById('regions');
   function t(k){ return (T[lang] && T[lang][k] !== undefined) ? T[lang][k] : (T.ar[k] !== undefined ? T.ar[k] : k); }
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function fmtDate(d){
-    var m = String(d||'').match(/^(\d+)\s+(\S+)/); if(!m) return d||'';
+    d = String(d||'');
+    var iso = d.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if(iso){
+      var mi = parseInt(iso[2],10)-1;
+      return parseInt(iso[3],10) + ' ' + (t('months')[MON[mi]] || MON[mi]);
+    }
+    var m = d.match(/^(\d+)\s+(\S+)/); if(!m) return d;
     var ar2en={ 'يناير':'Jan','فبراير':'Feb','مارس':'Mar','أبريل':'Apr','مايو':'May','يونيو':'Jun','يوليو':'Jul','أغسطس':'Aug','سبتمبر':'Sep','أكتوبر':'Oct','نوفمبر':'Nov','ديسمبر':'Dec' };
     var key = ar2en[m[2]] || m[2];
     return m[1] + ' ' + (t('months')[key] || key);
   }
+  function clearFilters(){ state.region='all'; state.country='all'; state.cat='all'; state.q=''; state.shown=PAGE; if(qEl) qEl.value=''; renderChips(); render(); }
   function renderChips(){
     var cEl=document.getElementById('countries'), kEl=document.getElementById('cats');
-    cEl.innerHTML=''; kEl.innerHTML='';
+    cEl.innerHTML=''; kEl.innerHTML=''; regionsEl.innerHTML='';
+    var regs=[{v:'all',l:t('all')}];
+    Object.keys(t('regions')).forEach(function(k){ regs.push({v:k,l:t('regions')[k]}); });
     var cs=[{v:'all',l:t('all')}];
-    Object.keys(t('countries')).forEach(function(k){cs.push({v:k,l:t('countries')[k]});});
+    Object.keys(t('countries')).forEach(function(k){
+      if(JOBS.some(function(j){return j.country===k;})) cs.push({v:k,l:t('countries')[k]});
+    });
     var ks=[{v:'all',l:t('all')}];
-    Object.keys(t('cats')).forEach(function(k){ks.push({v:k,l:t('cats')[k]});});
+    Object.keys(t('cats')).forEach(function(k){ ks.push({v:k,l:t('cats')[k]}); });
     function make(el, items, key){
       items.forEach(function(it){
         var b=document.createElement('button');
         b.className='chip'; b.type='button'; b.textContent=it.l;
         b.setAttribute('aria-pressed', state[key]===it.v ? 'true':'false');
         b.addEventListener('click', function(){
-          state[key]=it.v;
-          renderChips();
-          render();
+          state[key]=it.v; state.shown=PAGE;
+          renderChips(); render();
         });
         el.appendChild(b);
       });
     }
+    make(regionsEl, regs, 'region');
     make(cEl, cs, 'country');
     make(kEl, ks, 'cat');
   }
-  function render(){
-    var rows=JOBS.filter(function(j){
+  function filtered(){
+    var q=state.q.toLowerCase();
+    return JOBS.filter(function(j){
+      if(state.region!=='all' && j.region!==state.region) return false;
       if(state.country!=='all' && j.country!==state.country) return false;
       if(state.cat!=='all' && j.cat!==state.cat) return false;
-      if(state.q){
+      if(q){
         var hay=(j.t+' '+j.c+' '+j.city+' '+(t('cats')[j.cat]||'')).toLowerCase();
-        if(hay.indexOf(state.q.toLowerCase())===-1) return false;
+        if(hay.indexOf(q)===-1) return false;
       }
       return true;
     });
-    countEl.textContent = rows.length ? t('count').replace('{n}', rows.length) : '';
-    if(!rows.length){ listEl.innerHTML='<div class="empty">'+esc(t('empty'))+'</div>'; return; }
-    listEl.innerHTML = rows.map(function(j){
-      return '<article class="job"><h3>'+esc(j.t)+'</h3>'
-        +'<div class="meta">'+esc(j.c)+' — '+esc(j.city)+'</div>'
-        +'<div class="row"><div class="tags">'
-        +'<span class="tag tag-c">'+esc(t('countries')[j.country]||'')+'</span>'
-        +'<span class="tag tag-k">'+esc(t('cats')[j.cat]||'')+'</span>'
-        +'<span class="tag tag-d">'+esc(fmtDate(j.d))+'</span>'
-        +'</div><a class="apply" href="'+esc(j.u)+'" target="_blank" rel="noopener nofollow">'+esc(t('apply'))+'</a></div></article>';
-    }).join('');
   }
+  function langBadge(j){
+    if(!j.lang) return '';
+    var map={it_b1:'مطلوب إيطالي B1', it_b2:'مطلوب إيطالي B2', en:'إنجليزي مطلوب', ar:'عربي مطلوب'};
+    var en={it_b1:'Italian B1 required', it_b2:'Italian B2 required', en:'English required', ar:'Arabic required'};
+    var lab = (lang==='en'?en:map)[j.lang] || j.lang;
+    return '<span class="tag tag-l">'+esc(lab)+'</span>';
+  }
+  function card(j){
+    return '<article class="job">'
+      +'<h3><a href="#/job/'+encodeURIComponent(j.id)+'">'+esc(j.t)+'</a><span class="jobhint">'+esc(t('jobhint'))+' ›</span></h3>'
+      +'<div class="meta">'+esc(j.c)+(j.city?' — '+esc(j.city):'')+'</div>'
+      +'<div class="row"><div class="tags">'
+      +'<span class="tag tag-c">'+esc(t('countries')[j.country]||j.country)+'</span>'
+      +'<span class="tag tag-k">'+esc(t('cats')[j.cat]||'')+'</span>'
+      +langBadge(j)
+      +'<span class="tag tag-d">'+esc(fmtDate(j.d))+'</span>'
+      +'</div><a class="apply" href="'+esc(j.u)+'" target="_blank" rel="noopener nofollow">'+esc(t('apply'))+'</a></div></article>';
+  }
+  function render(){
+    var rows=filtered();
+    countEl.textContent = t('count').replace('{n}', rows.length);
+    if(!rows.length){
+      listEl.innerHTML='<div class="empty"><p>'+esc(t('empty'))+'</p><button class="btn ghost" id="clearf" type="button">'+esc(t('clear_filters'))+'</button></div>';
+      var cb=document.getElementById('clearf'); if(cb) cb.addEventListener('click', clearFilters);
+      moreEl.hidden=true;
+      return;
+    }
+    listEl.innerHTML = rows.slice(0,state.shown).map(card).join('');
+    moreEl.hidden = rows.length <= state.shown;
+  }
+  function findJob(id){
+    for(var i=0;i<JOBS.length;i++){ if(String(JOBS[i].id)===String(id)) return JOBS[i]; }
+    return null;
+  }
+  function showDetail(id){
+    var j=findJob(id);
+    if(!j){ document.body.classList.remove('detail'); detailEl.hidden=true; return; }
+    document.body.classList.add('detail');
+    detailEl.hidden=false;
+    var rows=[];
+    rows.push('<div class="dlrow"><span>'+esc(t('posted'))+'</span><b>'+esc(fmtDate(j.d))+'</b></div>');
+    rows.push('<div class="dlrow"><span>'+esc(t('place'))+'</span><b>'+esc((j.city?j.city+', ':'')+(t('countries')[j.country]||j.country))+'</b></div>');
+    if(j.wt) rows.push('<div class="dlrow"><span>'+esc(t('worktype'))+'</span><b>'+esc(j.wt)+'</b></div>');
+    if(j.sal) rows.push('<div class="dlrow"><span>'+esc(t('salary'))+'</span><b>'+esc(j.sal)+'</b></div>');
+    if(j.lang) rows.push('<div class="dlrow"><span>'+esc(t('langreq'))+'</span><b>'+esc(j.lang==='it_b1'?'Italian B1':j.lang==='it_b2'?'Italian B2':j.lang)+'</b></div>');
+    detailEl.innerHTML =
+      '<a class="back" href="#jobs">‹ '+esc(t('back'))+'</a>'
+      +'<h2 style="margin-top:0">'+esc(j.t)+'</h2>'
+      +'<p class="meta">'+esc(j.c)+'</p>'
+      +'<div class="tags">'
+      +'<span class="tag tag-c">'+esc(t('countries')[j.country]||j.country)+'</span>'
+      +'<span class="tag tag-k">'+esc(t('cats')[j.cat]||'')+'</span>'
+      +langBadge(j)
+      +'</div>'
+      +'<div class="dl">'+rows.join('')+'</div>'
+      +'<h3>'+esc(t('job_desc_h'))+'</h3><p>'+esc(j.desc || t('desc_missing'))+'</p>'
+      +'<h3>'+esc(t('job_req_h'))+'</h3><p>'+esc(j.req || t('req_missing'))+'</p>'
+      +'<div class="cta"><a class="btn" href="'+esc(j.u)+'" target="_blank" rel="noopener nofollow">'+esc(t('apply_job'))+'</a></div>'
+      +'<p class="muted">'+esc(t('source_note'))+'</p>';
+    window.scrollTo(0,0);
+  }
+  function route(){
+    var m=location.hash.match(/^#\/job\/(.+)$/);
+    if(m){ showDetail(decodeURIComponent(m[1])); }
+    else { document.body.classList.remove('detail'); detailEl.hidden=true; }
+  }
+  qEl.addEventListener('input', function(){ state.q=qEl.value.trim(); state.shown=PAGE; render(); });
+  moreEl.addEventListener('click', function(){ state.shown += PAGE; render(); });
+  window.addEventListener('hashchange', route);
   function applyLang(){
     document.documentElement.lang = lang;
     document.documentElement.dir = (lang==='en') ? 'ltr' : 'rtl';
@@ -765,6 +874,7 @@ window.JOBS = [
     [].forEach.call(document.querySelectorAll('#langMenu button'), function(b){ b.setAttribute('aria-current', b.getAttribute('data-lang')===lang ? 'true':'false'); });
     updEl.textContent = JOBS.length ? t('updated').replace('{d}', t('dateLabel')).replace('{n}', JOBS.length) : '';
     renderChips(); render();
+    route();
   }
   qEl.addEventListener('input', function(){ state.q=qEl.value.trim(); render(); });
   var menu=document.getElementById('menu');
@@ -790,6 +900,7 @@ window.JOBS = [
   });
   document.addEventListener('click', function(e){ if(!langMenu.hidden && !langMenu.contains(e.target)){ langMenu.hidden = true; langBtn.setAttribute('aria-expanded','false'); } });
   applyLang();
+  route();
   if(!location.hash){ window.scrollTo(0,0); }
   window.addEventListener('load', function(){ if(!location.hash){ window.scrollTo(0,0); } });
 })();
