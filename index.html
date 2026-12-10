@@ -103,6 +103,9 @@ section{margin-top:24px;padding:18px 14px 10px;border:1px solid var(--line);bord
 #services{background:#FBFBF9}
 section h2{position:relative;padding-bottom:8px;border-bottom:1px solid var(--line)}
 section h2::after{content:"";position:absolute;bottom:-1px;inset-inline-start:0;width:46px;height:3px;border-radius:3px;background:var(--accent)}
+h1{margin-bottom:14px}
+section h2{margin-bottom:14px}
+h2+p,h1+p,h2+ul,h2+ol{margin-top:12px}
 .card{background:#FCFCFB;border:1px solid var(--line);box-shadow:0 1px 2px rgba(27,34,48,.04)}
 .svc,.job,.controls,.empty,.ad-slot{background:var(--card);border:1px solid var(--line);box-shadow:0 1px 3px rgba(27,34,48,.05)}
 .price b{color:var(--accent)}
@@ -580,6 +583,7 @@ window.JOBS = [
 </script>
 <script>
 (function(){
+  if('scrollRestoration' in history){ history.scrollRestoration='manual'; }
   var T = {
     ar: {
       brand:"فرصة", title:"فرصة — سيرة ذاتية ATS، وظايف الخليج، وخدمات",
@@ -785,6 +789,8 @@ window.JOBS = [
   });
   document.addEventListener('click', function(e){ if(!langMenu.hidden && !langMenu.contains(e.target)){ langMenu.hidden = true; langBtn.setAttribute('aria-expanded','false'); } });
   applyLang();
+  if(!location.hash){ window.scrollTo(0,0); }
+  window.addEventListener('load', function(){ if(!location.hash){ window.scrollTo(0,0); } });
 })();
 </script>
 </body>
