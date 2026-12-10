@@ -128,6 +128,13 @@ input[type=search]:focus{outline:2px solid rgba(27,77,140,.25);border-color:var(
 .steps li::before{background:#E9EFF7;color:#163F73}
 .ad-slot{border-color:#E3DFD6;color:#7C7669;background:#FCFCFB}
 footer{border-top:1px solid var(--line);color:var(--muted)}
+.fbform{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 14px;margin:14px 0}
+.fbform label{font-size:14px;color:var(--muted);margin-top:6px}
+.fbform input,.fbform textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#FCFCFB;color:var(--ink)}
+.fbform textarea{resize:vertical;min-height:120px}
+.fbform input:focus,.fbform textarea:focus{outline:2px solid rgba(27,77,140,.25);border-color:var(--accent)}
+.fbform .btn{border:0;cursor:pointer;margin-top:8px;align-self:flex-start}
+
 .morewrap{display:flex;justify-content:center;margin:16px 0 6px}
 .more{background:#fff;border:1px solid var(--accent);color:var(--accent);font:inherit;font-weight:600;padding:12px 22px;border-radius:12px;cursor:pointer}
 .more:hover{background:#E9EFF7}
@@ -170,6 +177,7 @@ body.detail #cv,body.detail #jobs,body.detail #services,body.detail footer{displ
 <a href="#cv" data-i18n="nav_cv">السيرة الذاتية</a>
 <a href="#jobs" data-i18n="nav_jobs">وظايف</a>
 <a href="#services" data-i18n="nav_services">الخدمات</a>
+<a href="#feedback" data-i18n="nav_feedback">فيدباك</a>
 </div>
 </div>
 
@@ -287,6 +295,21 @@ body.detail #cv,body.detail #jobs,body.detail #services,body.detail footer{displ
 <div class="cta">
 <a class="btn wa" href="https://wa.me/201061900323" data-i18n="cta_services">تواصل معايا واتساب</a>
 </div>
+</section>
+
+<section id="feedback">
+<h2 style="margin-top:6px" data-i18n="fb_h">فيدباك</h2>
+<p class="lead" data-i18n="fb_p">حابين نعرف لو عندك ملاحظة أو شكوى أو تعليق على الويب سايت، أو لو عندك وجهة نظر أو فكرة شايف إنها ممكن تحسّن الموقع — يا ريت تكتبها لنا.</p>
+<form id="fbForm" class="fbform" novalidate>
+<label for="fbName" data-i18n="fb_name">الاسم (اختياري)</label>
+<input id="fbName" name="name" type="text" autocomplete="name">
+<label for="fbContact" data-i18n="fb_contact">الإيميل أو التليفون (اختياري)</label>
+<input id="fbContact" name="contact" type="text" autocomplete="email">
+<label for="fbMsg" data-i18n="fb_msg">ملاحظتك</label>
+<textarea id="fbMsg" name="msg" rows="5" required></textarea>
+<button type="submit" class="btn" id="fbSend" data-i18n="fb_send">ابعت</button>
+<p class="muted" id="fbHint" data-i18n="fb_hint">الملاحظة بتوصل للإدارة على الإيميل، ومش بتظهر على الموقع لأي زائر.</p>
+</form>
 </section>
 
 <footer>
@@ -606,7 +629,15 @@ window.JOBS = [
   var T = {
     ar: {
       brand:"فرصة", title:"فرصة — سيرة ذاتية ATS، وظايف محدثة كل يوم، وخدمات",
-      nav_home:"الرئيسية", nav_cv:"السيرة الذاتية", nav_jobs:"وظايف", nav_services:"الخدمات",
+      nav_home:"الرئيسية", nav_cv:"السيرة الذاتية", nav_jobs:"وظايف", nav_services:"الخدمات", nav_feedback:"فيدباك",
+      fb_h:"فيدباك",
+      fb_p:"حابين نعرف لو عندك ملاحظة أو شكوى أو تعليق على الويب سايت، أو لو عندك وجهة نظر أو فكرة شايف إنها ممكن تحسّن الموقع — يا ريت تكتبها لنا.",
+      fb_name:"الاسم (اختياري)", fb_contact:"الإيميل أو التليفون (اختياري)", fb_msg:"ملاحظتك", fb_send:"ابعت",
+      fb_hint:"الملاحظة بتوصل للإدارة على الإيميل، ومش بتظهر على الموقع لأي زائر.", fb_empty:"اكتب ملاحظتك الأول.",
+      fb_h:"Feedback",
+      fb_p:"We would like to hear any note, complaint or comment about this website, or any idea you think could make it better. Please write it here.",
+      fb_name:"Name (optional)", fb_contact:"Email or phone (optional)", fb_msg:"Your note", fb_send:"Send",
+      fb_hint:"Your note goes to the site owner by email; it is never shown publicly.", fb_empty:"Write your note first.",
       cv_h1:"سيرة ذاتية تتقرا صح — متوافقة مع ATS، ومعاها كوفر ليتير",
       cv_lead:"خدمة تجهيز سيرة ذاتية احترافية: بتتبني وتتنسّق بشكل تقدر أنظمة التتبع (ATS) تقراه، ومعاها كوفر ليتير مكتوب للوظيفة نفسها. الشغل بيتعمل بإيد واحدة، والتسليم PDF و Word.",
       cta_cv:"تواصل معايا واتساب", cta_services:"تواصل معايا واتساب",
@@ -667,7 +698,7 @@ window.JOBS = [
     },
     en: {
       brand:"Forsa", title:"Forsa — ATS CV, jobs, and services",
-      nav_home:"Home", nav_cv:"CV", nav_jobs:"Jobs", nav_services:"Services",
+      nav_home:"Home", nav_cv:"CV", nav_jobs:"Jobs", nav_services:"Services", nav_feedback:"Feedback",
       cv_h1:"A CV that gets read — ATS-friendly, with a cover letter",
       cv_lead:"A professional CV service: built and formatted so applicant tracking systems (ATS) can read it, with a cover letter written for the job itself. One person does the work, delivered as PDF and Word.",
       cta_cv:"Message me on WhatsApp", cta_services:"Message me on WhatsApp",
@@ -910,6 +941,20 @@ window.JOBS = [
     window.scrollTo({top:0,left:0,behavior:'instant'});
   }
   var bl=document.getElementById('brandLink'); if(bl) bl.addEventListener('click', goHome);
+  var fbForm=document.getElementById('fbForm');
+  if(fbForm){
+    fbForm.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var nm=document.getElementById('fbName').value.trim();
+      var ct=document.getElementById('fbContact').value.trim();
+      var msg=document.getElementById('fbMsg').value.trim();
+      var hint=document.getElementById('fbHint');
+      if(!msg){ hint.textContent=t('fb_empty'); return; }
+      var body='الاسم: '+(nm||'-')+'\nالتواصل: '+(ct||'-')+'\n\n'+msg+'\n\n---\nرابط الصفحة: '+location.href;
+      window.location.href='mailto:badawy.0157@gmail.com?subject='+encodeURIComponent('فيدباك موقع فرصة')+'&body='+encodeURIComponent(body);
+      hint.textContent=t('fb_hint');
+    });
+  }
   [].forEach.call(menu.querySelectorAll('a'), function(a){ if(a.getAttribute('href')==='#'){ a.addEventListener('click', goHome); } });
   document.addEventListener('click', function(e){ if(!langMenu.hidden && !langMenu.contains(e.target)){ langMenu.hidden = true; langBtn.setAttribute('aria-expanded','false'); } });
   applyLang();
