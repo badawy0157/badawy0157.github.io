@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if("scrollRestoration" in history){history.scrollRestoration="manual";}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="2026-12-10-v31">
+<meta name="build" content="2026-12-10-v32">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <title>فرصة — سيرة ذاتية ATS، وظايف، وخدمات</title>
 <meta name="description" content="فرصة: تجهيز سيرة ذاتية متوافقة مع ATS وكوفر ليتير، وظايف مقسمة بالبلد، وخدمات تفريغ صوتي وتدقيق عربي وإدخال بيانات.">
@@ -822,6 +822,7 @@ window.JOBS = [];
   }
   [].forEach.call(menu.querySelectorAll('a'), function(a){ if(a.getAttribute('href')==='#'){ a.addEventListener('click', goHome); } });
   document.addEventListener('click', function(e){ if(!langMenu.hidden && !langMenu.contains(e.target)){ langMenu.hidden = true; langBtn.setAttribute('aria-expanded','false'); } });
+  window.__forsaStart=function(data){ window.JOBS=data||[]; JOBS=window.JOBS; normJobs(); applyLang(); route(); };
   applyLang();
   route();
   function forceTop(){
