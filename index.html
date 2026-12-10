@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if("scrollRestoration" in history){history.scrollRestoration="manual";}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="2026-12-10-v4">
+<meta name="build" content="2026-12-10-v5">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <title>فرصة — سيرة ذاتية ATS، وظايف، وخدمات</title>
 <meta name="description" content="فرصة: تجهيز سيرة ذاتية متوافقة مع ATS وكوفر ليتير، وظايف مقسمة بالبلد، وخدمات تفريغ صوتي وتدقيق عربي وإدخال بيانات.">
@@ -848,10 +848,7 @@ window.JOBS = [
   }
   function card(j){
     return '<article class="job">'
-      +'<div class="jobtop">'
       +'<h3><a href="#/job/'+encodeURIComponent(j.id)+'">'+esc(j.t)+'</a></h3>'
-      +'<span class="jobhint">'+esc(t('jobhint'))+' ›</span>'
-      +'</div>'
       +'<div class="meta">'+esc(j.c)+(j.city?' — '+esc(j.city):'')+'</div>'
       +'<div class="tags" style="margin-top:8px">'
       +'<span class="tag tag-c">'+esc(t('countries')[j.country]||j.country)+'</span>'
