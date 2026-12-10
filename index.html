@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if("scrollRestoration" in history){history.scrollRestoration="manual";}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="2026-12-10-v21">
+<meta name="build" content="2026-12-10-v22">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <title>فرصة — سيرة ذاتية ATS، وظايف، وخدمات</title>
 <meta name="description" content="فرصة: تجهيز سيرة ذاتية متوافقة مع ATS وكوفر ليتير، وظايف مقسمة بالبلد، وخدمات تفريغ صوتي وتدقيق عربي وإدخال بيانات.">
@@ -930,7 +930,12 @@ window.JOBS = [
       moreEl.hidden=true;
       return;
     }
-    listEl.innerHTML = rows.slice(0,state.shown).map(card).join('');
+    var frag=document.createDocumentFragment();
+    var tmp=document.createElement('div');
+    tmp.innerHTML = rows.slice(0,state.shown).map(card).join('');
+    while(tmp.firstChild){ frag.appendChild(tmp.firstChild); }
+    listEl.textContent='';
+    listEl.appendChild(frag);
     moreEl.hidden = rows.length <= state.shown;
   }
   function findJob(id){
@@ -991,8 +996,22 @@ window.JOBS = [
     if(fb) fb.hidden=true;
     if(isRoute) forceTop();
   }
-  qEl.addEventListener('input', function(){ state.q=qEl.value.trim(); state.shown=PAGE; render(); });
-  moreEl.addEventListener('click', function(){ state.shown += PAGE; render(); });
+  var qTimer=null;
+  qEl.addEventListener('input', function(){
+    if(qTimer) clearTimeout(qTimer);
+    qTimer=setTimeout(function(){ state.q=qEl.value.trim(); state.shown=PAGE; render(); }, 250);
+  });
+  moreEl.addEventListener('click', function(){
+    var rows=filtered();
+    var start=state.shown;
+    state.shown += PAGE;
+    var tmp=document.createElement('div');
+    tmp.innerHTML = rows.slice(start, state.shown).map(card).join('');
+    var frag=document.createDocumentFragment();
+    while(tmp.firstChild){ frag.appendChild(tmp.firstChild); }
+    listEl.appendChild(frag);
+    moreEl.hidden = rows.length <= state.shown;
+  });
   window.addEventListener('hashchange', route);
   function applyLang(){
     document.documentElement.lang = lang;
