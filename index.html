@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if("scrollRestoration" in history){history.scrollRestoration="manual";}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="2026-12-10-v37">
+<meta name="build" content="2026-12-10-v38">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <title>فرصة — سيرة ذاتية ATS، وظايف، وخدمات</title>
 <meta name="description" content="فرصة: تجهيز سيرة ذاتية متوافقة مع ATS وكوفر ليتير، وظايف مقسمة بالبلد، وخدمات تفريغ صوتي وتدقيق عربي وإدخال بيانات.">
@@ -130,6 +130,8 @@ input[type=search]:focus{outline:2px solid rgba(27,77,140,.25);border-color:var(
 .tag-l{background:#E9EFF7;color:#163F73}
 .steps li::before{background:#E9EFF7;color:#163F73}
 .ad-slot{border-color:#E3DFD6;color:#7C7669;background:#FCFCFB}
+.ad-slot .ad-note{margin:0 0 12px;font-size:14px;color:#7C7669}
+.ad-slot .ad-cta{font-size:14px;padding:10px 18px;border-radius:10px}
 footer{border-top:1px solid var(--line);color:var(--muted)}
 .fbform{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 14px;margin:14px 0}
 .fbform label{font-size:14px;color:var(--muted);margin-top:6px}
@@ -330,7 +332,10 @@ section{scroll-margin-top:90px}
 <div id="list"></div>
 <div class="morewrap"><button id="more" class="more" type="button" data-i18n="more" hidden>حمّل المزيد</button></div>
 
-<div class="ad-slot" data-i18n="ad_slot" aria-hidden="true">مساحة إعلانية</div>
+<div class="ad-slot">
+<p class="ad-note" data-i18n="ad_slot">مساحة إعلانية</p>
+<a class="btn ad-cta" href="https://wa.me/201061900323?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D9%84%D9%86%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%D9%83" target="_blank" rel="noopener" data-i18n="ad_cta">اطلب إعلان</a>
+</div>
 </section>
 
 <section id="services">
@@ -444,7 +449,7 @@ window.JOBS = [];
       jobs_h:"وظايف",
       jobs_lead:"وظايف إدارية وخدمة عملاء ومبيعات وموارد بشرية، بتتحدث كل يوم من إعلانات الشركات ومكاتب التوظيف. كل وظيفة فيها المسمى والشركة والمدينة والبلد وتاريخ النشر ولينك التقديم.",
       search_ph:"ابحث بالمسمى أو الشركة أو المدينة", country_label:"البلد", cat_label:"المجال",
-      ad_slot:"مساحة إعلانية", apply:"تقديم",
+      ad_slot:"مساحة إعلانية", ad_cta:"اطلب إعلان", apply:"تقديم",
       svc_h:"الخدمات",
       svc_lead:"تفريغ صوتي عربي، تدقيق وتحرير نصوص، إدخال بيانات، إدارة صفحات سوشيال، ورد على العملاء. شغل فردي مباشر، والتسليم في الميعاد مع تعديلات لحد ما تكون راضي.",
       svc1_h:"تفريغ صوتي عربي", svc1_p:"تحويل التسجيلات إلى نص مكتوب، مش ببرنامج. محاضرات، اجتماعات، مقابلات، بودكاست، فويس نوتس. الشغل بيغطي المصري والخليجي والفصحى، مع علامات الترقيم وتقسيم المتحدثين لو أكتر من واحد. التسليم ملف Word منسق.",
@@ -509,7 +514,7 @@ window.JOBS = [];
       jobs_h:"Jobs",
       jobs_lead:"Administrative, customer service, sales and HR jobs, updated daily from company ads and recruitment agencies. Each job shows the title, company, city, country, posting date and apply link.",
       search_ph:"Search by title, company or city", country_label:"Country", cat_label:"Field",
-      ad_slot:"Ad space", apply:"Apply",
+      ad_slot:"Ad space", ad_cta:"Request an ad", apply:"Apply",
       svc_h:"Services",
       svc_lead:"Arabic transcription, proofreading and editing, data entry, social media management and customer replies. Direct one-person work, delivered on time with revisions until you are satisfied.",
       svc1_h:"Arabic transcription", svc1_p:"Recordings turned into text by hand, not by software. Lectures, meetings, interviews, podcasts, voice notes. Egyptian, Gulf and standard Arabic, with punctuation and speaker separation when there is more than one. Delivered as a formatted Word file.",
