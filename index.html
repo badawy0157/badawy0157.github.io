@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if("scrollRestoration" in history){history.scrollRestoration="manual";}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="2026-12-10-v13">
+<meta name="build" content="2026-12-10-v14">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <title>فرصة — سيرة ذاتية ATS، وظايف، وخدمات</title>
 <meta name="description" content="فرصة: تجهيز سيرة ذاتية متوافقة مع ATS وكوفر ليتير، وظايف مقسمة بالبلد، وخدمات تفريغ صوتي وتدقيق عربي وإدخال بيانات.">
@@ -168,6 +168,22 @@ body.fb footer{display:none}
 .hcard b{display:block;font-size:18px;margin:12px 0 6px}
 .hcard span{display:block;font-size:14px;color:#555;line-height:1.75}
 .hcard em{display:inline-block;margin-top:12px;font-style:normal;color:var(--blue,#1B4D8C);font-weight:700;font-size:14px}
+
+/* --- layout pass v14 --- */
+h1,h2,h3,.hh{text-wrap:balance}
+h1,.hh{font-size:27px;line-height:1.35}
+h2{font-size:20px;line-height:1.45}
+body{font-size:15px;line-height:1.7}
+.muted,small{font-size:13px}
+section{margin-top:16px}
+.wrap>section+section{margin-top:16px}
+.card,.job{width:100%;box-sizing:border-box;border:1px solid var(--line,#e6e1d8);border-radius:14px;padding:20px;background:var(--card,#fff)}
+.btn,.btn.wa{background:#1B4D8C;color:#fff;border:0;border-radius:10px;padding:13px 18px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:640px){.cta{display:block}.cta .btn{width:100%;display:flex}}
+#cv,#services{display:none}
+body.pg-cv #cv{display:block}
+body.pg-srv #services{display:block}
+body.pg-cv #jobs,body.pg-srv #jobs{display:none}
 </style>
 </head>
 <body>
@@ -926,7 +942,10 @@ window.JOBS = [
   function route(){
     var hp=document.getElementById('hero');
     var isRoute = (location.hash==='' || location.hash.indexOf('#/')===0);
-    if(hp) hp.hidden = (location.hash.indexOf('#/')===0);
+    var h0 = location.hash;
+    document.body.classList.toggle('pg-cv', h0==='#cv');
+    document.body.classList.toggle('pg-srv', h0==='#services');
+    if(hp) hp.hidden = (h0.indexOf('#/')===0 || h0==='#cv' || h0==='#services');
     var m=location.hash.match(/^#\/job\/(.+)$/);
     var fb=document.getElementById('feedback');
     if(m){
