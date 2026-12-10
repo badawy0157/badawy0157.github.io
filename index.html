@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if("scrollRestoration" in history){history.scrollRestoration="manual";}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="2026-12-10-v16">
+<meta name="build" content="2026-12-10-v17">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <title>فرصة — سيرة ذاتية ATS، وظايف، وخدمات</title>
 <meta name="description" content="فرصة: تجهيز سيرة ذاتية متوافقة مع ATS وكوفر ليتير، وظايف مقسمة بالبلد، وخدمات تفريغ صوتي وتدقيق عربي وإدخال بيانات.">
@@ -824,12 +824,12 @@ window.JOBS = [
     var iso = d.match(/^(\d{4})-(\d{2})-(\d{2})/);
     if(iso){
       var mi = parseInt(iso[2],10)-1;
-      return parseInt(iso[3],10) + ' ' + (t('months')[MON[mi]] || MON[mi]);
+      return parseInt(iso[3],10) + ' ' + MON[mi];
     }
     var m = d.match(/^(\d+)\s+(\S+)/); if(!m) return d;
     var ar2en={ 'يناير':'Jan','فبراير':'Feb','مارس':'Mar','أبريل':'Apr','مايو':'May','يونيو':'Jun','يوليو':'Jul','أغسطس':'Aug','سبتمبر':'Sep','أكتوبر':'Oct','نوفمبر':'Nov','ديسمبر':'Dec' };
     var key = ar2en[m[2]] || m[2];
-    return m[1] + ' ' + (t('months')[key] || key);
+    return m[1] + ' ' + key;
   }
   function clearFilters(){ state.region='all'; state.country='all'; state.cat='all'; state.q=''; state.shown=PAGE; if(qEl) qEl.value=''; renderChips(); render(); }
   function renderChips(){
@@ -882,7 +882,11 @@ window.JOBS = [
     });
   }
   function titleOf(j){ return j.t; }
-  function cityOf(j){ return (lang==='en') ? (j.city||'') : (j.car || j.city || ''); }
+  function cityOf(j){ return j.city || ''; }
+  var EN_C={AE:"UAE",SA:"Saudi Arabia",QA:"Qatar",KW:"Kuwait",OM:"Oman",BH:"Bahrain",EG:"Egypt",IT:"Italy"};
+  var EN_K={admin:"Admin",cs:"Customer service",sales:"Sales",hr:"HR"};
+  function countryOf(j){ return EN_C[j.country] || j.country; }
+  function catOf(j){ return EN_K[j.cat] || j.cat; }
   function langLabel(code){
     var map={it_b1:'إيطالي B1', it_b2:'إيطالي B2', en:'إنجليزي', ar:'عربي', fr:'فرنسي', de:'ألماني', es:'إسباني'};
     var en={it_b1:'Italian B1', it_b2:'Italian B2', en:'English', ar:'Arabic', fr:'French', de:'German', es:'Spanish'};
@@ -898,8 +902,8 @@ window.JOBS = [
       +'<h3><a href="#/job/'+encodeURIComponent(j.id)+'">'+esc(titleOf(j))+'</a></h3>'
       +'<div class="meta">'+esc(j.c)+(cityOf(j)?' — '+esc(cityOf(j)):'')+'</div>'
       +'<div class="tags" style="margin-top:8px">'
-      +'<span class="tag tag-c">'+esc(t('countries')[j.country]||j.country)+'</span>'
-      +'<span class="tag tag-k">'+esc(t('cats')[j.cat]||'')+'</span>'
+      +'<span class="tag tag-c">'+esc(countryOf(j))+'</span>'
+      +'<span class="tag tag-k">'+esc(catOf(j))+'</span>'
       +langBadge(j)
       +'<span class="tag tag-d">'+esc(fmtDate(j.d))+'</span>'
       +'</div></article>';
@@ -927,7 +931,7 @@ window.JOBS = [
     detailEl.hidden=false;
     var rows=[];
     rows.push('<div class="dlrow"><span>'+esc(t('posted'))+'</span><b>'+esc(fmtDate(j.d))+'</b></div>');
-    rows.push('<div class="dlrow"><span>'+esc(t('place'))+'</span><b>'+esc((cityOf(j)?cityOf(j)+'، ':'')+(t('countries')[j.country]||j.country))+'</b></div>');
+    rows.push('<div class="dlrow"><span>'+esc(t('place'))+'</span><b>'+esc((cityOf(j)?cityOf(j)+', ':'')+countryOf(j))+'</b></div>');
     if(j.wt) rows.push('<div class="dlrow"><span>'+esc(t('worktype'))+'</span><b>'+esc(j.wt)+'</b></div>');
     if(j.sal) rows.push('<div class="dlrow"><span>'+esc(t('salary'))+'</span><b>'+esc(j.sal)+'</b></div>');
     if(j.lang) rows.push('<div class="dlrow"><span>'+esc(t('langreq'))+'</span><b>'+esc(langLabel(j.lang))+'</b></div>');
@@ -937,8 +941,8 @@ window.JOBS = [
 
       +'<p class="meta">'+esc(j.c)+'</p>'
       +'<div class="tags">'
-      +'<span class="tag tag-c">'+esc(t('countries')[j.country]||j.country)+'</span>'
-      +'<span class="tag tag-k">'+esc(t('cats')[j.cat]||'')+'</span>'
+      +'<span class="tag tag-c">'+esc(countryOf(j))+'</span>'
+      +'<span class="tag tag-k">'+esc(catOf(j))+'</span>'
       +langBadge(j)
       +'</div>'
       +'<div class="dl">'+rows.join('')+'</div>'
